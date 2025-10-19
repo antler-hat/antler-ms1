@@ -30,7 +30,7 @@
             font-family: "Space Mono", sans-serif;
             display: flex;
             justify-content: center;
-            align-items: flex-start; /* Align to top */
+            align-items: flex-start;
             min-height: 100vh;
             user-select: none;
             -webkit-user-select: none;
@@ -39,7 +39,7 @@
             letter-spacing: .1em;
         }
         body.dragging {
-            cursor: ns-resize; /* Cursor during knob drag */
+            cursor: ns-resize;
         }
 
         h1 {
@@ -54,12 +54,12 @@
         .synth-panel {
             padding: 20px;
             display: grid;
-            /* 4 Column Grid Layout */
+           
             grid-template-columns: repeat(4, auto);
             gap: 20px 20px;
             min-width: 800px;
-            width: max-content; /* Adjust width based on content */
-            z-index: 1; /* Ensure panel is below modal */
+            width: max-content;
+            z-index: 1;
         }
 
         .module {
@@ -67,7 +67,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 15px; /* Spacing between elements inside a module */
+            gap: 15px;
             min-width: 100px;
             background-color: #151515;
             border-radius: 5px;
@@ -86,11 +86,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 5px; /* Reduced gap to make space for value display */
-            width: 100%; /* Ensure control groups take width for alignment */
-            height: 70px; /* Increased min-height */
-            justify-content: flex-start; /* Align items to the top */
-            position: relative; /* Needed for absolute positioning of value display if chosen */
+            gap: 5px;
+            width: 100%;
+            height: 70px;
+            justify-content: flex-start;
+            position: relative;
         }
 
          .control-group-horizontal {
@@ -111,29 +111,29 @@
             text-transform: uppercase;
             color: #bbb;
             line-height: 1rem;
-             /* Make label height predictable */
+            
              height: 1rem;
              margin-bottom: 2px;
         }
 
         .octave-label {
-            height: auto; /* Override fixed height for waveform labels */
+            height: auto;
         }
 
         .waveform-label {
             font-size: 16px;
-            height: auto; /* Override fixed height for waveform labels */
+            height: auto;
         }
 
         .info-modal-button {
             font-family: "Space Mono", sans-serif;
-            font-size: 11px; /* Slightly smaller than modal button */
+            font-size: 11px;
             letter-spacing: .08em;
             background-color: transparent;
             color: rgba(255,255,255,.5);
             border: 0;
             border-radius: 3px;
-            padding: 5px 10px; /* Smaller padding */
+            padding: 5px 10px;
             cursor: pointer;
             outline: none;
             text-transform: uppercase;
@@ -157,13 +157,13 @@
             border: 1px solid #555;
             border-radius: 50%;
             position: relative;
-            cursor: ns-resize; /* Vertical drag cursor */
-            outline: none; /* Remove default focus outline */
+            cursor: ns-resize;
+            outline: none;
             box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
-            margin-bottom: 2px; /* Space between knob and value display */
+            margin-bottom: 2px;
         }
 
-        .knob:before { /* The indicator line on the knob */
+        .knob:before {
             content: '';
             position: absolute;
             width: 2px;
@@ -172,14 +172,14 @@
             top: 5px;
             left: 50%;
             transform: translateX(-50%);
-            transform-origin: 50% 15px; /* Rotation origin */
+            transform-origin: 50% 15px;
         }
 
-        .knob:focus { /* Highlight when focused */
+        .knob:focus {
             box-shadow: 0 0 0 2px white;
         }
 
-        /* --- Value Display --- */
+        
         .knob-value-display {
             color: rgba(255, 255, 255, 0.6);
             font-size: 0.8em;
@@ -187,30 +187,30 @@
             border-radius: 2.5px;
             min-width: 30px;
             text-align: center;
-            display: none; /* Hidden by default */
-            position: absolute; /* Position relative to control-group */
+            display: none;
+            position: absolute;
             bottom: -0.8em;
-            left: 50%;        /* Center horizontally */
-            transform: translateX(-50%); /* Fine-tune centering */
-            z-index: 10;      /* Ensure it's above other elements if needed */
-            padding: 1px 3px; /* Add slight padding */
+            left: 50%;        
+            transform: translateX(-50%);
+            z-index: 10;     
+            padding: 1px 3px;
         }
 
-        /* Show display when knob is focused OR when dragging */
+        
         .control-group:has(.knob:focus) .knob-value-display,
         .control-group.interacting .knob-value-display {
              display: inline-block;
         }
-        /* Hide display for knobs with steps even when focused */
+        
          .control-group:has(.knob[data-steps]:focus) .knob-value-display {
              display: none;
          }
-         /* Hide display for knobs with steps even when interacting */
+         
          .control-group.interacting:has(.knob[data-steps]) .knob-value-display {
               display: none;
          }
 
-        /* --- Horizontal Switch --- */
+        
         .switch {
              width: 50px;
              height: 30px;
@@ -218,9 +218,9 @@
              position: relative;
              border-radius: 3px;
              overflow: hidden;
-             outline: none; /* Remove default focus outline */
-             border: 1px solid  var(--grey-dark); /* Add subtle border */
-             background-color: #282828; /* Match knob bg */
+             outline: none;
+             border: 1px solid  var(--grey-dark);
+             background-color: #282828;
         }
 
         .switch:before {
@@ -237,62 +237,62 @@
 
         .switch-handle {
             position: absolute;
-            top: 2px;      /* Vertical positioning */
-            bottom: 2px;   /* Vertical positioning */
-            width: 5px;   /* Handle width */
+            top: 2px;
+            bottom: 2px;
+            width: 5px;
             background-color: #eeeeee;
             border: 1px solid #222;
             border-radius: 2px;
-            transition: left 0.1s ease-in-out; /* Animate left property */
+            transition: left 0.1s ease-in-out;
         }
 
-        /* Removed CSS handle positioning - now done in JS */
-        /*
+        
+        
         .switch[data-state="up"] .switch-handle {
             left: 40px;
         }
         .switch[data-state="down"] .switch-handle {
             left: 2px;
         }
-        */
+        
 
         .switch:focus {
             box-shadow: 0 0 0 2px white;
          }
 
-         /* --- MODAL STYLES --- */
+         
         .modal-scrim {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.75); /* Darker scrim */
-            display: none; /* Hidden by default */
+            background-color: rgba(0, 0, 0, 0.75);
+            display: none;
             justify-content: center;
             align-items: center;
-            z-index: 1000; /* Ensure it's above synth panel */
-            cursor: pointer; /* Indicate scrim is clickable */
+            z-index: 1000;
+            cursor: pointer;
         }
         .modal-content {
             letter-spacing: 0;
-            background-color: #111111; /* Dark background for modal */
+            background-color: #111111;
             color: var(--grey-light);
             padding: var(--space-lg);
             border-radius: 5px;
             width: 80%;
-            max-width: 500px; /* Limit width */
+            max-width: 500px;
             display: flex;
             flex-direction: column;
-            gap: var(--space-base); /* Space between body and footer */
-            max-height: 80vh; /* Prevent modal from being too tall */
-            overflow-y: auto; /* Allow scrolling if content is too long */
-            cursor: default; /* Normal cursor over content */
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5); /* Add subtle shadow */
+            gap: var(--space-base);
+            max-height: 80vh;
+            overflow-y: auto;
+            cursor: default;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
         }
         .modal-body {
             line-height: 1.6;
-            /* Styles for the main text content */
+            
         }
         .modal-body h2 {
             margin-top: 0;
@@ -305,18 +305,18 @@
             margin-bottom: 5px;
         }
         .modal-footer {
-            margin-top: auto; /* Push footer to bottom */
+            margin-top: auto;
             display: flex;
-            justify-content: flex-end; /* Align button to the right */
-            padding-top: var(--space-base); /* Add space above footer */
-            border-top: 1px solid #444; /* Separator line */
+            justify-content: flex-end;
+            padding-top: var(--space-base);
+            border-top: 1px solid #444;
         }
-        /* Show modal when active */
+        
         .modal-scrim.active {
             display: flex;
         }
 
-        /* --- Specific Module Layout (4 columns) --- */
+        
         #header { grid-column: 1 / span 4; grid-row: 3; }
 
         #lfo-module { grid-column: 1; grid-row: 1; }
@@ -337,59 +337,59 @@
             border-radius: 5px;
         }
 
-        /* Adjust VCF/VCA layout */
+        
         #vcf-module, #vca-module {
             display: flex;
             flex-direction: column;
-            gap: 15px; /* Adjust gap as needed */
-            align-items: center; /* Center align items */
-            justify-content: start; /* Align content to the top */
+            gap: 15px;
+            align-items: center;
+            justify-content: start;
         }
          .adsr-group {
              display: grid;
-             grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+             grid-template-columns: repeat(4, 1fr);
              width: 100%;
-             gap: 5px var(--space-sm); /* Row and column gap */
-             padding: 0 var(--space-sm); /* Add padding for ADSR */
+             gap: 5px var(--space-sm);
+             padding: 0 var(--space-sm);
          }
 
-         /* VCF Specific */
+         
         #vcf-filter-controls {
-            display: flex; /* Use flexbox for horizontal alignment */
-            justify-content: space-around; /* Space out controls */
+            display: flex;
+            justify-content: space-around;
             width: 100%;
-            gap: var(--space-sm); /* Add gap between filter controls */
-            align-items: flex-start; /* Align groups to top */
-            padding: 0 var(--space-sm); /* Add padding */
+            gap: var(--space-sm);
+            align-items: flex-start;
+            padding: 0 var(--space-sm);
         }
         #vcf-mod-controls {
             display: flex;
             justify-content: space-around;
              width: 100%;
-             gap: 15px; /* Gap between LFO/ADSR mod knobs */
+             gap: 15px;
             align-items: flex-start;
-             padding: 0 var(--space-sm); /* Add padding */
+             padding: 0 var(--space-sm);
         }
 
-        /* VCA Specific */
+        
         #vca-mod-controls {
              display: flex;
-             justify-content: center; /* Center the single LFO Level knob */
+             justify-content: center;
              width: 100%;
-             margin-top: var(--space-sm); /* Add space above VCA Mod controls */
+             margin-top: var(--space-sm);
              align-items: flex-start;
         }
 
-        /* System Module Specific */
+        
         #system-module {
-            justify-content: start; /* Align controls to the top */
-            gap: 18px; /* Adjust vertical gap between controls */
+            justify-content: start;
+            gap: 18px;
         }
-        /* Make system module title consistent */
+        
         #system-module .module-title {
-             margin-bottom: 15px; /* More space after system title */
+             margin-bottom: 15px;
         }
-        /* Styling for SR only */
+        
         .sr-only {
           position: absolute;
           width: 1px;
@@ -398,7 +398,7 @@
           margin: -1px;
           overflow: hidden;
           clip: rect(0, 0, 0, 0);
-          white-space: nowrap; /* Added */
+          white-space: nowrap;
           border: 0;
         }
 
