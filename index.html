@@ -18,6 +18,8 @@
             --button-bg: black;
             --button-hover-bg: var(--grey-dark);
             --button-active-bg: var(--grey-dark);
+            --piano-roll-step-width: 26px;
+            --piano-roll-row-height: 24px;
         }
 
         html {
@@ -51,15 +53,39 @@
             display: inline-block;
         }
 
+        .workspace {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
         .synth-panel {
             padding: 20px;
             display: grid;
-           
             grid-template-columns: repeat(4, auto);
             gap: 20px 20px;
             min-width: 800px;
             width: max-content;
             z-index: 1;
+        }
+
+        .sequencer-column {
+        }
+
+        .sequencer-module {
+            width: 100%;
+            min-width: 420px;
+            min-height: 520px;
+            align-items: stretch;
+        }
+
+        .sequencer-module .module-title {
+            text-align: left;
         }
 
         .module {
@@ -114,6 +140,169 @@
             
              height: 1rem;
              margin-bottom: 2px;
+        }
+
+        .sequencer-controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .sequencer-control {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: var(--grey-light);
+            font-size: 11px;
+            letter-spacing: 0.08em;
+        }
+
+        .sequencer-control input,
+        .sequencer-control select {
+            background: #101010;
+            border: 1px solid var(--grey-dark);
+            color: white;
+            padding: 6px 8px;
+            border-radius: 3px;
+            font-family: "Space Mono", sans-serif;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+        }
+
+        .sequencer-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .sequencer-button {
+            font-family: "Space Mono", sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            padding: 6px 10px;
+            background: var(--button-bg);
+            color: var(--grey-light);
+            border: 1px solid var(--grey-dark);
+            border-radius: 3px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .sequencer-button:hover {
+            background: var(--button-hover-bg);
+            color: white;
+        }
+
+        .sequencer-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .piano-roll-shell {
+            background: #111;
+            border: 1px solid #1f1f1f;
+            border-radius: 4px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .piano-roll-body {
+            display: flex;
+            gap: 10px;
+            min-height: 320px;
+        }
+
+        .piano-roll-labels {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            min-width: 60px;
+        }
+
+        .piano-roll-row-label {
+            height: var(--piano-roll-row-height);
+            line-height: var(--piano-roll-row-height);
+            border-bottom: 1px solid #1f1f1f;
+            text-align: right;
+            padding-right: 6px;
+            color: var(--grey-medium);
+            font-size: 10px;
+        }
+
+        .piano-roll-scroll {
+            flex: 1;
+            overflow: auto;
+            position: relative;
+        }
+
+        .piano-roll-grid {
+            position: relative;
+            background-color: #0b0b0b;
+            border: 1px solid #1a1a1a;
+            border-radius: 4px;
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(to right, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(to top, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size:
+                var(--piano-roll-step-width) 100%,
+                calc(var(--piano-roll-step-width) * 4) 100%,
+                100% var(--piano-roll-row-height);
+        }
+
+        .piano-roll-playhead {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(255, 0, 0, 0.6);
+            pointer-events: none;
+        }
+
+        .piano-note {
+            position: absolute;
+            height: calc(var(--piano-roll-row-height) - 4px);
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            box-sizing: border-box;
+            min-width: 14px;
+            cursor: move;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+            text-transform: uppercase;
+            padding: 0 6px;
+            gap: 4px;
+        }
+
+        .piano-note.selected {
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.4);
+        }
+
+        .note-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: rgba(255,255,255,0.15);
+            cursor: ew-resize;
+        }
+
+        .note-handle.start { left: 0; border-radius: 4px 0 0 4px; }
+        .note-handle.end { right: 0; border-radius: 0 4px 4px 0; }
+
+        .note-label {
+            pointer-events: none;
+            flex: 1;
+            text-align: center;
         }
 
         .octave-label {
@@ -406,6 +595,7 @@
 </head>
 <body>
 
+<div class="workspace">
 <div class="synth-panel" id="synth-panel">
     <div id="header">
         <h1>ANTLER MS1</h1>
@@ -655,6 +845,44 @@
         </div>
     </div>
 </div>
+<div class="sequencer-column">
+    <div class="module sequencer-module" id="sequencer-module">
+        <div class="module-title">SEQUENCER</div>
+        <div class="sequencer-controls">
+            <div class="sequencer-control">
+                <label for="tempo-input">Tempo</label>
+                <input type="number" id="tempo-input" value="120" min="40" max="220" />
+            </div>
+            <div class="sequencer-control">
+                <label for="bar-count">Bars</label>
+                <select id="bar-count">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4" selected>4</option>
+                </select>
+            </div>
+            <div class="sequencer-control">
+                <label>&nbsp;</label>
+                <div class="sequencer-buttons">
+                    <button id="sequencer-play" class="sequencer-button" type="button">Play</button>
+                    <button id="sequencer-stop" class="sequencer-button" type="button">Stop</button>
+                </div>
+            </div>
+        </div>
+        <div class="piano-roll-shell">
+            <div class="piano-roll-body">
+                <div class="piano-roll-labels" id="piano-roll-labels"></div>
+                <div class="piano-roll-scroll" id="piano-roll-scroll">
+                    <div class="piano-roll-grid" id="piano-roll-grid">
+                        <div class="piano-roll-playhead" id="piano-roll-playhead"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
 <!-- MODAL HTML STRUCTURE -->
 <div id="info-modal-scrim" class="modal-scrim">
     <div class="modal-content">
@@ -766,6 +994,31 @@
         'KeyP': 75, 'Semicolon': 76
     };
 
+    // ----- SEQUENCER STATE -----
+    const sequencerState = {
+        tempo: 120,
+        bars: 4,
+        beatsPerBar: 4,
+        stepsPerBeat: 4,
+        notes: [],
+        isPlaying: false,
+        playheadStep: 0
+    };
+    const pianoRollNoteNumbers = Array.from({ length: 16 }, (_, i) => 76 - i); // E5 down to D#4
+    const pianoRollElements = new Map();
+    let pianoRollGrid, pianoRollLabels, pianoRollPlayhead;
+    let pianoRollScroll;
+    let tempoInput, barCountSelect, playButton, stopButton;
+    let pianoRollStepWidth = 26;
+    let pianoRollRowHeight = 24;
+    let pianoRollSelectedNoteId = null;
+    let pianoRollInteraction = null;
+    let pianoRollNoteIdCounter = 0;
+    let sequencerAnimationId = null;
+    let sequencerLastFrame = 0;
+    let sequencerAccumulated = 0;
+    let activeSequencerNote = null;
+
 
     // ----- UTILITY FUNCTIONS -----
     // (midiToFreq, calculateVcoFrequency, makeDistortionCurve, formatKnobValue, updateKnobValueDisplay - unchanged)
@@ -787,6 +1040,377 @@
     }
     function formatKnobValue(value, knobId) { if (typeof value !== 'number' || !isFinite(value)) { return '---'; } if (knobId && knobId.includes('cutoff')) { return value >= 1000 ? (value / 1000).toFixed(1) + 'k' : value.toFixed(0); } else if (knobId && (knobId.includes('attack') || knobId.includes('decay') || knobId.includes('release') || knobId.includes('time'))) { return value < 1 ? (value * 1000).toFixed(0) + 'ms' : value.toFixed(2) + 's'; } else if (knobId && (knobId.includes('tune') || knobId.includes('detune') || knobId.includes('lfo-level'))) { return value.toFixed(1); } else if (knobId && knobId.includes('res')) { return value.toFixed(1); } else { return value.toFixed(2); } }
     function updateKnobValueDisplay(knob, value) { if (knob && !knob.dataset.steps) { const displayId = knob.id + '-value'; const displayElement = document.getElementById(displayId); if (displayElement) { displayElement.textContent = formatKnobValue(value, knob.id); } } }
+    function midiToLabel(noteNumber) { const names = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']; const name = names[noteNumber % 12] || 'N'; const octave = Math.floor(noteNumber / 12) - 1; return `${name}${octave}`; }
+
+    // ----- SEQUENCER HELPERS -----
+    function setupSequencerUI() {
+        pianoRollGrid = document.getElementById('piano-roll-grid');
+        pianoRollLabels = document.getElementById('piano-roll-labels');
+        pianoRollPlayhead = document.getElementById('piano-roll-playhead');
+        pianoRollScroll = document.getElementById('piano-roll-scroll');
+        tempoInput = document.getElementById('tempo-input');
+        barCountSelect = document.getElementById('bar-count');
+        playButton = document.getElementById('sequencer-play');
+        stopButton = document.getElementById('sequencer-stop');
+        if (!pianoRollGrid || !pianoRollLabels) {
+            console.warn("Sequencer UI not found.");
+            return;
+        }
+        const styles = getComputedStyle(document.documentElement);
+        const widthVar = parseFloat(styles.getPropertyValue('--piano-roll-step-width'));
+        const heightVar = parseFloat(styles.getPropertyValue('--piano-roll-row-height'));
+        if (!isNaN(widthVar)) pianoRollStepWidth = widthVar;
+        if (!isNaN(heightVar)) pianoRollRowHeight = heightVar;
+        buildPianoRollLabels();
+        refreshPianoRollDimensions();
+        pianoRollGrid.addEventListener('mousedown', handleGridMouseDown);
+        document.addEventListener('mousemove', handleGridMouseMove);
+        document.addEventListener('mouseup', handleGridMouseUp);
+        if (tempoInput) {
+            tempoInput.value = sequencerState.tempo;
+            tempoInput.addEventListener('change', handleTempoChange);
+        }
+        if (barCountSelect) {
+            barCountSelect.value = String(sequencerState.bars);
+            barCountSelect.addEventListener('change', handleBarChange);
+        }
+        if (playButton) playButton.addEventListener('click', handleSequencerPlay);
+        if (stopButton) stopButton.addEventListener('click', () => stopSequencer(true));
+        syncSequencerButtons();
+    }
+
+    function buildPianoRollLabels() {
+        if (!pianoRollLabels) return;
+        pianoRollLabels.innerHTML = '';
+        pianoRollNoteNumbers.forEach(noteNumber => {
+            const label = document.createElement('div');
+            label.className = 'piano-roll-row-label';
+            label.textContent = midiToLabel(noteNumber);
+            pianoRollLabels.appendChild(label);
+        });
+    }
+
+    function refreshPianoRollDimensions() {
+        if (!pianoRollGrid) return;
+        const totalSteps = getTotalSteps();
+        pianoRollGrid.style.width = `${totalSteps * pianoRollStepWidth}px`;
+        pianoRollGrid.style.height = `${pianoRollNoteNumbers.length * pianoRollRowHeight}px`;
+        if (pianoRollLabels) pianoRollLabels.style.height = `${pianoRollNoteNumbers.length * pianoRollRowHeight}px`;
+        updateAllNotePositions();
+        updatePlayheadPosition(sequencerState.playheadStep);
+    }
+
+    function rebuildAllNoteElements() {
+        if (!pianoRollGrid) return;
+        pianoRollElements.forEach(el => el.remove());
+        pianoRollElements.clear();
+        sequencerState.notes.forEach(note => {
+            createNoteElement(note);
+        });
+        selectNote(null);
+    }
+
+    function createNoteElement(note) {
+        if (!pianoRollGrid) return;
+        const el = document.createElement('div');
+        el.className = 'piano-note';
+        el.dataset.id = note.id;
+        el.innerHTML = '<div class=\"note-handle start\" data-handle=\"start\"></div><div class=\"note-label\"></div><div class=\"note-handle end\" data-handle=\"end\"></div>';
+        el.addEventListener('mousedown', handleNoteMouseDown);
+        pianoRollGrid.appendChild(el);
+        pianoRollElements.set(note.id, el);
+        updateNoteElementPosition(note);
+    }
+
+    function updateAllNotePositions() {
+        sequencerState.notes.forEach(note => updateNoteElementPosition(note));
+    }
+
+    function updateNoteElementPosition(note) {
+        const el = pianoRollElements.get(note.id);
+        if (!el) return;
+        const rowIndex = pianoRollNoteNumbers.indexOf(note.noteNumber);
+        if (rowIndex === -1) return;
+        el.style.left = `${note.startStep * pianoRollStepWidth}px`;
+        el.style.top = `${rowIndex * pianoRollRowHeight + 2}px`;
+        el.style.width = `${Math.max(1, note.endStep - note.startStep) * pianoRollStepWidth}px`;
+        const labelEl = el.querySelector('.note-label');
+        if (labelEl) labelEl.textContent = midiToLabel(note.noteNumber);
+    }
+
+    function getNoteById(id) {
+        return sequencerState.notes.find(note => note.id === id) || null;
+    }
+
+    function selectNote(noteId) {
+        pianoRollElements.forEach(el => el.classList.remove('selected'));
+        if (noteId && pianoRollElements.has(noteId)) {
+            pianoRollElements.get(noteId)?.classList.add('selected');
+            pianoRollSelectedNoteId = noteId;
+        } else {
+            pianoRollSelectedNoteId = null;
+        }
+    }
+
+    function deleteSelectedNote() {
+        if (!pianoRollSelectedNoteId) return;
+        const noteIndex = sequencerState.notes.findIndex(n => n.id === pianoRollSelectedNoteId);
+        if (noteIndex === -1) return;
+        const [removed] = sequencerState.notes.splice(noteIndex, 1);
+        const el = pianoRollElements.get(pianoRollSelectedNoteId);
+        if (el) {
+            el.remove();
+            pianoRollElements.delete(pianoRollSelectedNoteId);
+        }
+        if (activeSequencerNote && removed && activeSequencerNote.noteNumber === removed.noteNumber) {
+            noteOff(removed.noteNumber);
+            activeSequencerNote = null;
+        }
+        pianoRollSelectedNoteId = null;
+    }
+
+    function handleGridMouseDown(event) {
+        if (!pianoRollGrid || event.button !== 0) return;
+        if (event.target !== pianoRollGrid) return;
+        selectNote(null);
+        const noteNumber = getPointerNoteNumber(event.clientY);
+        if (noteNumber === null) return;
+        const startStep = clampStep(Math.floor(getPointerStepValue(event.clientX)));
+        pianoRollInteraction = {
+            mode: 'pending-create',
+            noteNumber,
+            startStep,
+            startClientX: event.clientX,
+            startClientY: event.clientY
+        };
+        event.preventDefault();
+    }
+
+    function handleGridMouseMove(event) {
+        if (!pianoRollInteraction) return;
+        if (pianoRollInteraction.mode === 'pending-create') {
+            const movedX = Math.abs(event.clientX - (pianoRollInteraction.startClientX || event.clientX));
+            const movedY = Math.abs(event.clientY - (pianoRollInteraction.startClientY || event.clientY));
+            const horizontalThreshold = 3;
+            const verticalThreshold = pianoRollRowHeight / 2;
+            if (movedX <= horizontalThreshold && movedY <= verticalThreshold) return;
+            const startStep = pianoRollInteraction.startStep;
+            const newNote = {
+                id: `note-${++pianoRollNoteIdCounter}`,
+                noteNumber: pianoRollInteraction.noteNumber,
+                startStep,
+                endStep: Math.min(getTotalSteps(), startStep + 1)
+            };
+            sequencerState.notes.push(newNote);
+            createNoteElement(newNote);
+            selectNote(newNote.id);
+            pianoRollInteraction = { mode: 'create', noteId: newNote.id };
+        }
+        const note = getNoteById(pianoRollInteraction.noteId);
+        if (!note) return;
+        const totalSteps = getTotalSteps();
+        const pointerStep = getPointerStepValue(event.clientX);
+        if (pianoRollInteraction.mode === 'create' || pianoRollInteraction.mode === 'resize-end') {
+            const rawEnd = Math.ceil(pointerStep);
+            const newEnd = Math.max(note.startStep + 1, rawEnd);
+            note.endStep = Math.min(totalSteps, newEnd);
+        } else if (pianoRollInteraction.mode === 'resize-start') {
+            const rawStart = Math.floor(pointerStep);
+            const clampedStart = Math.max(0, Math.min(rawStart, note.endStep - 1));
+            note.startStep = clampedStart;
+        } else if (pianoRollInteraction.mode === 'move') {
+            const length = pianoRollInteraction.length || Math.max(1, note.endStep - note.startStep);
+            let newStart = Math.floor(pointerStep - (pianoRollInteraction.offset || 0));
+            newStart = Math.max(0, Math.min(totalSteps - length, newStart));
+            note.startStep = newStart;
+            note.endStep = newStart + length;
+            const newNoteNumber = getPointerNoteNumber(event.clientY);
+            if (newNoteNumber !== null) note.noteNumber = newNoteNumber;
+        }
+        updateNoteElementPosition(note);
+        event.preventDefault();
+    }
+
+    function handleGridMouseUp() {
+        pianoRollInteraction = null;
+    }
+
+    function handleNoteMouseDown(event) {
+        if (event.button !== 0) return;
+        const noteId = event.currentTarget.dataset.id;
+        const note = getNoteById(noteId);
+        if (!note) return;
+        event.stopPropagation();
+        selectNote(noteId);
+        const handle = event.target.classList.contains('note-handle') ? event.target : event.target.closest('.note-handle');
+        if (handle) {
+            const mode = handle.dataset.handle === 'start' ? 'resize-start' : 'resize-end';
+            pianoRollInteraction = { mode, noteId };
+        } else {
+            const pointerStep = getPointerStepValue(event.clientX);
+            pianoRollInteraction = {
+                mode: 'move',
+                noteId,
+                offset: pointerStep - note.startStep,
+                length: Math.max(1, note.endStep - note.startStep)
+            };
+        }
+    }
+
+    function getPointerStepValue(clientX) {
+        if (!pianoRollGrid) return 0;
+        const rect = pianoRollGrid.getBoundingClientRect();
+        const raw = (clientX - rect.left) / pianoRollStepWidth;
+        return Math.max(0, Math.min(getTotalSteps(), raw));
+    }
+
+    function getPointerNoteNumber(clientY) {
+        if (!pianoRollGrid) return null;
+        const rect = pianoRollGrid.getBoundingClientRect();
+        const rawY = clientY - rect.top;
+        const rowIndex = Math.floor(rawY / pianoRollRowHeight);
+        if (rowIndex < 0 || rowIndex >= pianoRollNoteNumbers.length) return null;
+        return pianoRollNoteNumbers[rowIndex];
+    }
+
+    function clampStep(step) {
+        const totalSteps = Math.max(1, getTotalSteps());
+        return Math.max(0, Math.min(totalSteps - 1, step));
+    }
+
+    function handleTempoChange(event) {
+        let value = parseInt(event.target.value, 10);
+        if (isNaN(value)) value = sequencerState.tempo;
+        value = Math.max(40, Math.min(220, value));
+        sequencerState.tempo = value;
+        event.target.value = value;
+    }
+
+    function handleBarChange(event) {
+        let value = parseInt(event.target.value, 10);
+        if (isNaN(value)) value = sequencerState.bars;
+        value = Math.max(1, Math.min(4, value));
+        sequencerState.bars = value;
+        event.target.value = value;
+        stopSequencer(true);
+        constrainNotesToGrid();
+        refreshPianoRollDimensions();
+        rebuildAllNoteElements();
+    }
+
+    function constrainNotesToGrid() {
+        const totalSteps = getTotalSteps();
+        sequencerState.notes = sequencerState.notes.filter(note => note.startStep < totalSteps);
+        sequencerState.notes.forEach(note => {
+            note.endStep = Math.min(totalSteps, Math.max(note.startStep + 1, note.endStep));
+        });
+    }
+
+    async function handleSequencerPlay() {
+        if (sequencerState.isPlaying) return;
+        if (!isAudioInitialized) {
+            await initAudio();
+        }
+        if (!isAudioInitialized) return;
+        const canPlay = await ensureAudioContextResumed();
+        if (!canPlay) return;
+        sequencerState.isPlaying = true;
+        sequencerState.playheadStep = 0;
+        sequencerLastFrame = performance.now();
+        sequencerAccumulated = 0;
+        if (activeSequencerNote) {
+            noteOff(activeSequencerNote.noteNumber);
+            activeSequencerNote = null;
+        }
+        processSequencerStep(0);
+        updatePlayheadPosition(0);
+        syncSequencerButtons();
+        sequencerAnimationId = requestAnimationFrame(runSequencerFrame);
+    }
+
+    function stopSequencer(resetPlayhead = false) {
+        if (sequencerAnimationId) {
+            cancelAnimationFrame(sequencerAnimationId);
+            sequencerAnimationId = null;
+        }
+        sequencerState.isPlaying = false;
+        if (activeSequencerNote) {
+            noteOff(activeSequencerNote.noteNumber);
+            activeSequencerNote = null;
+        }
+        if (resetPlayhead) {
+            sequencerState.playheadStep = 0;
+            updatePlayheadPosition(0);
+        }
+        syncSequencerButtons();
+    }
+
+    function runSequencerFrame(timestamp) {
+        if (!sequencerState.isPlaying) return;
+        if (!sequencerLastFrame) sequencerLastFrame = timestamp;
+        const delta = (timestamp - sequencerLastFrame) / 1000;
+        sequencerLastFrame = timestamp;
+        sequencerAccumulated += delta;
+        const stepDuration = getStepDuration();
+        const totalSteps = getTotalSteps();
+        if (stepDuration <= 0 || totalSteps <= 0) {
+            sequencerAnimationId = requestAnimationFrame(runSequencerFrame);
+            return;
+        }
+        while (sequencerAccumulated >= stepDuration) {
+            sequencerAccumulated -= stepDuration;
+            sequencerState.playheadStep = (sequencerState.playheadStep + 1) % totalSteps;
+            processSequencerStep(sequencerState.playheadStep);
+        }
+        const fraction = sequencerState.playheadStep + (sequencerAccumulated / stepDuration);
+        updatePlayheadPosition(fraction);
+        sequencerAnimationId = requestAnimationFrame(runSequencerFrame);
+    }
+
+    function processSequencerStep(step) {
+        const totalSteps = getTotalSteps() || 1;
+        if (activeSequencerNote) {
+            const normalizedEnd = activeSequencerNote.endStep % totalSteps;
+            if (step === normalizedEnd) {
+                noteOff(activeSequencerNote.noteNumber);
+                activeSequencerNote = null;
+            }
+        }
+        const startingNotes = sequencerState.notes.filter(note => (note.startStep % totalSteps) === step);
+        if (startingNotes.length) {
+            startingNotes.sort((a, b) => b.noteNumber - a.noteNumber);
+            const nextNote = startingNotes[0];
+            if (activeSequencerNote && activeSequencerNote.noteNumber !== nextNote.noteNumber) {
+                noteOff(activeSequencerNote.noteNumber);
+                activeSequencerNote = null;
+            }
+            const freq = midiToFreq(nextNote.noteNumber);
+            noteOn(nextNote.noteNumber, freq);
+            activeSequencerNote = { noteNumber: nextNote.noteNumber, endStep: nextNote.endStep };
+        }
+    }
+
+    function updatePlayheadPosition(stepValue) {
+        if (!pianoRollPlayhead) return;
+        const totalSteps = getTotalSteps() || 1;
+        const normalized = ((stepValue % totalSteps) + totalSteps) % totalSteps;
+        const x = normalized * pianoRollStepWidth;
+        pianoRollPlayhead.style.left = `${x}px`;
+    }
+
+    function getTotalSteps() {
+        return sequencerState.bars * sequencerState.beatsPerBar * sequencerState.stepsPerBeat;
+    }
+
+    function getStepDuration() {
+        const beatsPerSecond = sequencerState.tempo > 0 ? sequencerState.tempo / 60 : 2;
+        return 1 / (beatsPerSecond * sequencerState.stepsPerBeat);
+    }
+
+    function syncSequencerButtons() {
+        if (playButton) playButton.disabled = sequencerState.isPlaying;
+        if (stopButton) stopButton.disabled = !sequencerState.isPlaying;
+    }
 
 
     // ----- AUDIO CONTEXT & INITIALIZATION -----
@@ -1165,7 +1789,83 @@
     function stopArrowRepeat(){clearInterval(intervalId);intervalId=null;}
 
     // (document keydown, keyup, window blur listeners - unchanged)
-    document.addEventListener('keydown', async (e) => { if (document.activeElement && document.activeElement.classList.contains('knob')) { const focusedKnob = document.activeElement; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const direction = e.key === 'ArrowLeft' ? 'left' : 'right'; const newShiftState = e.shiftKey; if (arrowKeyDown !== direction || shiftKeyDown !== newShiftState || !intervalId) { arrowKeyDown = direction; shiftKeyDown = newShiftState; startArrowRepeat(focusedKnob, direction, shiftKeyDown); } return; } if (e.key >= '0' && e.key <= '9') { e.preventDefault(); const keyNumber = parseInt(e.key, 10); const min = parseFloat(focusedKnob.dataset.min); const max = parseFloat(focusedKnob.dataset.max); const steps = focusedKnob.dataset.steps ? focusedKnob.dataset.steps.split(',') : null; const isLog = focusedKnob.dataset.curve === 'log' && min > 0; let targetValue; if (steps) { const numSteps = steps.length; if (numSteps === 0) return; let targetIndex = (keyNumber === 0) ? numSteps - 1 : keyNumber - 1; targetIndex = Math.max(0, Math.min(numSteps - 1, targetIndex)); targetValue = targetIndex; } else { let currentActualValueStr = focusedKnob.dataset.actualValue || focusedKnob.dataset.value || '0'; const currentActualValue = parseFloat(currentActualValueStr); const epsilon = 1e-7; let targetPercentage = (keyNumber === 0) ? (Math.abs(currentActualValue - min) < epsilon ? 1.0 : 0.0) : keyNumber / 10.0; if (isLog) { if (min > 0 && max > min) { const clampedPercentage = Math.max(1e-9, targetPercentage); targetValue = min * Math.pow(max / min, clampedPercentage); } else { targetValue = (targetPercentage > 0.5) ? max : min; } } else { const range = max - min; targetValue = min + targetPercentage * range; } targetValue = Math.max(min, Math.min(max, targetValue)); } updateParameter(focusedKnob, targetValue); return; } } if (e.key === 'Shift') shiftKeyDown = true; if (e.key >= '0' && e.key <= '9') return; if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; const note = keyToNoteMap[e.code]; if (note && !pressedKeys[e.code]) { e.preventDefault(); let canPlay = isAudioResumed; if (!canPlay && isAudioInitialized) { canPlay = await ensureAudioContextResumed(); } if (canPlay) { pressedKeys[e.code] = true; const freq = midiToFreq(note); noteOn(note, freq); } else if (isAudioInitialized) { console.warn("Audio Context not running."); } else { console.error("Audio not initialized."); } } });
+    document.addEventListener('keydown', async (e) => {
+        const activeTag = document.activeElement?.tagName;
+        if ((e.key === 'Delete' || e.key === 'Backspace') && pianoRollSelectedNoteId && (!activeTag || (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT'))) {
+            e.preventDefault();
+            deleteSelectedNote();
+            return;
+        }
+        if (document.activeElement && document.activeElement.classList.contains('knob')) {
+            const focusedKnob = document.activeElement;
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                const direction = e.key === 'ArrowLeft' ? 'left' : 'right';
+                const newShiftState = e.shiftKey;
+                if (arrowKeyDown !== direction || shiftKeyDown !== newShiftState || !intervalId) {
+                    arrowKeyDown = direction;
+                    shiftKeyDown = newShiftState;
+                    startArrowRepeat(focusedKnob, direction, shiftKeyDown);
+                }
+                return;
+            }
+            if (e.key >= '0' && e.key <= '9') {
+                e.preventDefault();
+                const keyNumber = parseInt(e.key, 10);
+                const min = parseFloat(focusedKnob.dataset.min);
+                const max = parseFloat(focusedKnob.dataset.max);
+                const steps = focusedKnob.dataset.steps ? focusedKnob.dataset.steps.split(',') : null;
+                const isLog = focusedKnob.dataset.curve === 'log' && min > 0;
+                let targetValue;
+                if (steps) {
+                    const numSteps = steps.length;
+                    if (numSteps === 0) return;
+                    let targetIndex = (keyNumber === 0) ? numSteps - 1 : keyNumber - 1;
+                    targetIndex = Math.max(0, Math.min(numSteps - 1, targetIndex));
+                    targetValue = targetIndex;
+                } else {
+                    let currentActualValueStr = focusedKnob.dataset.actualValue || focusedKnob.dataset.value || '0';
+                    const currentActualValue = parseFloat(currentActualValueStr);
+                    const epsilon = 1e-7;
+                    let targetPercentage = (keyNumber === 0) ? (Math.abs(currentActualValue - min) < epsilon ? 1.0 : 0.0) : keyNumber / 10.0;
+                    if (isLog) {
+                        if (min > 0 && max > min) {
+                            const clampedPercentage = Math.max(1e-9, targetPercentage);
+                            targetValue = min * Math.pow(max / min, clampedPercentage);
+                        } else {
+                            targetValue = (targetPercentage > 0.5) ? max : min;
+                        }
+                    } else {
+                        const range = max - min;
+                        targetValue = min + targetPercentage * range;
+                    }
+                    targetValue = Math.max(min, Math.min(max, targetValue));
+                }
+                updateParameter(focusedKnob, targetValue);
+                return;
+            }
+        }
+        if (e.key === 'Shift') shiftKeyDown = true;
+        if (e.key >= '0' && e.key <= '9') return;
+        if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+        const note = keyToNoteMap[e.code];
+        if (note && !pressedKeys[e.code]) {
+            e.preventDefault();
+            let canPlay = isAudioResumed;
+            if (!canPlay && isAudioInitialized) {
+                canPlay = await ensureAudioContextResumed();
+            }
+            if (canPlay) {
+                pressedKeys[e.code] = true;
+                const freq = midiToFreq(note);
+                noteOn(note, freq);
+            } else if (isAudioInitialized) {
+                console.warn("Audio Context not running.");
+            } else {
+                console.error("Audio not initialized.");
+            }
+        }
+    });
     document.addEventListener('keyup', (e) => { if (document.activeElement && document.activeElement.classList.contains('knob')) { if ((e.key === 'ArrowLeft' && arrowKeyDown === 'left') || (e.key === 'ArrowRight' && arrowKeyDown === 'right')) { arrowKeyDown = null; stopArrowRepeat(); } } if (e.key === 'Shift') { shiftKeyDown = false; if (arrowKeyDown && intervalId && document.activeElement && document.activeElement.classList.contains('knob')) { startArrowRepeat(document.activeElement, arrowKeyDown, false); } } const note = keyToNoteMap[e.code]; if (note && pressedKeys[e.code]) { pressedKeys[e.code] = false; noteOff(note); } });
     window.addEventListener('blur', () => { if (currentNote !== null && audioContext && audioContext.state === 'running') { const now = audioContext.currentTime; if (now !== undefined && now > 0) { if (vcaEnvelopeGain) { vcaEnvelopeGain.gain.cancelScheduledValues(now); vcaEnvelopeGain.gain.setValueAtTime(0.0001, now); } if (filter) { filter.frequency.cancelScheduledValues(now); filter.frequency.setValueAtTime(params.filter.frequency.value, now); } } currentNote = null; currentFrequency = 0; } pressedKeys = {}; arrowKeyDown = null; stopArrowRepeat(); if (isDragging) stopDrag(); });
 
@@ -1182,6 +1882,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
         knobs = synthPanel.querySelectorAll('.knob');
         switches = synthPanel.querySelectorAll('.switch');
+        setupSequencerUI();
 
         // --- MODAL ELEMENTS & LOGIC --- // <<< ADDED SECTION START
         const infoButton = document.getElementById('info-button');
