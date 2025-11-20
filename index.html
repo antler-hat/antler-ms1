@@ -18,8 +18,15 @@
             --button-bg: black;
             --button-hover-bg: var(--grey-dark);
             --button-active-bg: var(--grey-dark);
-            --piano-roll-step-width: 26px;
-            --piano-roll-row-height: 24px;
+            --module-bg: #151515;
+            --accent-color: #ffffff;
+            --accent-glow: rgba(255, 255, 255, 0.5);
+            --red-off: #440000;
+            --red-on: #ff0000;
+            --red-glow: rgba(255, 0, 0, 0.7);
+            --indicator-off: #444444;
+            --indicator-on: var(--accent-color);
+            --indicator-glow: rgba(255, 255, 255, 0.7);
         }
 
         html {
@@ -56,8 +63,7 @@
         .workspace {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            justify-content: center;
+            align-items: center;
             gap: 25px;
             padding: 20px;
             width: 100%;
@@ -75,6 +81,11 @@
         }
 
         .sequencer-column {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 420px;
+            width: 100%;
         }
 
         .sequencer-module {
@@ -82,6 +93,10 @@
             min-width: 420px;
             min-height: 520px;
             align-items: stretch;
+            padding: var(--space-lg);
+            gap: var(--space-lg);
+            background-color: var(--module-bg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
         }
 
         .sequencer-module .module-title {
@@ -144,10 +159,11 @@
 
         .sequencer-controls {
             display: flex;
-            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-lg);
             flex-wrap: wrap;
-            align-items: flex-end;
-            margin-bottom: 15px;
+            width: 100%;
         }
 
         .sequencer-control {
@@ -157,152 +173,199 @@
             color: var(--grey-light);
             font-size: 11px;
             letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
-        .sequencer-control input,
-        .sequencer-control select {
-            background: #101010;
-            border: 1px solid var(--grey-dark);
-            color: white;
-            padding: 6px 8px;
+        .tempo-input {
+            font-family: "Space Mono", sans-serif;
+            font-size: 14px;
+            background-color: black;
+            color: var(--accent-color);
+            border: 1px solid var(--grey-medium);
             border-radius: 3px;
+            padding: 5px 8px;
+            width: 70px;
+            text-align: center;
+            letter-spacing: 0.08em;
+        }
+        .tempo-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+        .tempo-input::-webkit-outer-spin-button,
+        .tempo-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .scale-select {
             font-family: "Space Mono", sans-serif;
             font-size: 12px;
-            letter-spacing: 0.05em;
+            background-color: black;
+            color: var(--accent-color);
+            border: 1px solid var(--grey-medium);
+            border-radius: 3px;
+            padding: 5px 8px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .scale-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--accent-color);
         }
 
         .sequencer-buttons {
             display: flex;
-            gap: 8px;
+            gap: 10px;
         }
 
-        .sequencer-button {
+        .seq-button {
             font-family: "Space Mono", sans-serif;
-            font-size: 11px;
-            letter-spacing: 0.1em;
-            padding: 6px 10px;
-            background: var(--button-bg);
-            color: var(--grey-light);
+            font-size: 14px;
+            width: 42px;
+            height: 42px;
+            border-radius: 4px;
             border: 1px solid var(--grey-dark);
-            border-radius: 3px;
+            background-color: var(--button-bg);
+            color: var(--grey-light);
             cursor: pointer;
-            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.1em;
         }
 
-        .sequencer-button:hover {
-            background: var(--button-hover-bg);
-            color: white;
+        .seq-button:hover {
+            background-color: var(--button-hover-bg);
         }
 
-        .sequencer-button:disabled {
+        .seq-button:disabled {
             opacity: 0.4;
             cursor: not-allowed;
         }
 
-        .piano-roll-shell {
-            background: #111;
-            border: 1px solid #1f1f1f;
-            border-radius: 4px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
+        .seq-button.playing {
+            background-color: var(--accent-color);
+            color: black;
+            box-shadow: 0 0 10px var(--accent-glow);
         }
 
-        .piano-roll-body {
+        .sequencer-grid-container {
+            width: 100%;
             display: flex;
+            flex-direction: column;
+            align-items: center;
             gap: 10px;
-            min-height: 320px;
+            padding: 10px 0;
         }
 
-        .piano-roll-labels {
+        .step-indicator-row {
+            display: grid;
+            grid-template-columns: repeat(16, minmax(0, 1fr));
+            gap: 6px;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .step-indicator::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 12px;
+            background-color: var(--red-off);
+            box-shadow: inset 0 0 3px rgba(0,0,0,0.6);
+        }
+
+        .step-indicator.active::before {
+            background-color: var(--red-on);
+            box-shadow: 0 0 8px var(--red-glow), inset 0 0 3px rgba(255, 200, 200, 0.5);
+        }
+
+        .sequencer-grid {
+            display: grid;
+            grid-template-columns: repeat(16, minmax(40px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .sequencer-step {
             display: flex;
             flex-direction: column;
-            gap: 0;
-            min-width: 60px;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.1s ease-out;
         }
 
-        .piano-roll-row-label {
-            height: var(--piano-roll-row-height);
-            line-height: var(--piano-roll-row-height);
-            border-bottom: 1px solid #1f1f1f;
-            text-align: right;
-            padding-right: 6px;
-            color: var(--grey-medium);
+        .step-button {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: var(--grey-dark);
+            border: 1px solid var(--grey-medium);
+            border-radius: 4px;
+            color: var(--grey-light);
+            font-family: "Space Mono", sans-serif;
             font-size: 10px;
+            cursor: pointer;
+            letter-spacing: 0.05em;
         }
 
-        .piano-roll-scroll {
-            flex: 1;
-            overflow: auto;
-            position: relative;
+        .step-button:hover {
+            background-color: var(--grey-medium);
         }
 
-        .piano-roll-grid {
-            position: relative;
-            background-color: #0b0b0b;
-            border: 1px solid #1a1a1a;
+        .step-button.active {
+            background-color: var(--accent-color);
+            color: black;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        .step-button.playing {
+            box-shadow: 0 0 10px var(--indicator-glow);
+            border-color: var(--indicator-on);
+        }
+
+        .note-column {
+            display: grid;
+            grid-template-rows: repeat(12, 1fr);
+            width: 100%;
+            border: 1px solid #1b1b1b;
             border-radius: 4px;
-            background-image:
-                linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
-                linear-gradient(to right, rgba(255,255,255,0.08) 0, rgba(255,255,255,0.08) 1px, transparent 1px),
-                linear-gradient(to top, rgba(255,255,255,0.05) 1px, transparent 1px);
-            background-size:
-                var(--piano-roll-step-width) 100%,
-                calc(var(--piano-roll-step-width) * 4) 100%,
-                100% var(--piano-roll-row-height);
+            overflow: hidden;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.4);
+            height: 300px
         }
 
-        .piano-roll-playhead {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: rgba(255, 0, 0, 0.6);
-            pointer-events: none;
-        }
-
-        .piano-note {
-            position: absolute;
-            height: calc(var(--piano-roll-row-height) - 4px);
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 4px;
-            box-sizing: border-box;
-            min-width: 14px;
-            cursor: move;
+        .note-cell {
+            border: 0;
+            background: #0c0c0c;
+            cursor: pointer;
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 10px;
-            color: white;
-            text-transform: uppercase;
-            padding: 0 6px;
-            gap: 4px;
+            border-bottom: 1px solid #1b1b1b;
+            font-size: 0;
         }
 
-        .piano-note.selected {
-            border-color: rgba(255, 255, 255, 0.6);
-            box-shadow: 0 0 0 1px rgba(255,255,255,0.4);
+        .note-cell:last-child {
+            border-bottom: 0;
         }
 
-        .note-handle {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 6px;
+        .note-cell:hover {
+            background: #1c1c1c;
+        }
+
+        .note-cell.active {
             background: rgba(255,255,255,0.15);
-            cursor: ew-resize;
-        }
-
-        .note-handle.start { left: 0; border-radius: 4px 0 0 4px; }
-        .note-handle.end { right: 0; border-radius: 0 4px 4px 0; }
-
-        .note-label {
-            pointer-events: none;
-            flex: 1;
-            text-align: center;
         }
 
         .octave-label {
@@ -851,34 +914,28 @@
         <div class="sequencer-controls">
             <div class="sequencer-control">
                 <label for="tempo-input">Tempo</label>
-                <input type="number" id="tempo-input" value="120" min="40" max="220" />
+                <input type="number" id="tempo-input" class="tempo-input" value="120" min="40" max="220" />
             </div>
             <div class="sequencer-control">
-                <label for="bar-count">Bars</label>
-                <select id="bar-count">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4" selected>4</option>
+                <label for="sequencer-scale">Scale</label>
+                <select id="sequencer-scale" class="scale-select">
+                    <option value="major">Major</option>
+                    <option value="minor">Minor</option>
+                    <option value="pentatonicMajor">Pentatonic</option>
+                    <option value="pentatonicMinor">Pent Minor</option>
                 </select>
             </div>
             <div class="sequencer-control">
                 <label>&nbsp;</label>
                 <div class="sequencer-buttons">
-                    <button id="sequencer-play" class="sequencer-button" type="button">Play</button>
-                    <button id="sequencer-stop" class="sequencer-button" type="button">Stop</button>
+                    <button id="sequencer-play" class="seq-button" type="button">▶︎</button>
+                    <button id="sequencer-stop" class="seq-button" type="button">⏹</button>
                 </div>
             </div>
         </div>
-        <div class="piano-roll-shell">
-            <div class="piano-roll-body">
-                <div class="piano-roll-labels" id="piano-roll-labels"></div>
-                <div class="piano-roll-scroll" id="piano-roll-scroll">
-                    <div class="piano-roll-grid" id="piano-roll-grid">
-                        <div class="piano-roll-playhead" id="piano-roll-playhead"></div>
-                    </div>
-                </div>
-            </div>
+        <div class="sequencer-grid-container">
+            <div class="step-indicator-row" id="sequencer-indicators"></div>
+            <div class="sequencer-grid" id="sequencer-steps"></div>
         </div>
     </div>
 </div>
@@ -997,23 +1054,30 @@
     // ----- SEQUENCER STATE -----
     const sequencerState = {
         tempo: 120,
-        bars: 4,
-        beatsPerBar: 4,
         stepsPerBeat: 4,
-        notes: [],
+        steps: Array.from({ length: 16 }, () => ({ enabled: false, note: 67 })), // default G4
         isPlaying: false,
-        playheadStep: 0
+        playheadStep: 0,
+        scale: 'major',
+        baseNote: 60
     };
-    const pianoRollNoteNumbers = Array.from({ length: 16 }, (_, i) => 76 - i); // E5 down to D#4
-    const pianoRollElements = new Map();
-    let pianoRollGrid, pianoRollLabels, pianoRollPlayhead;
-    let pianoRollScroll;
-    let tempoInput, barCountSelect, playButton, stopButton;
-    let pianoRollStepWidth = 26;
-    let pianoRollRowHeight = 24;
-    let pianoRollSelectedNoteId = null;
-    let pianoRollInteraction = null;
-    let pianoRollNoteIdCounter = 0;
+    const SCALE_DEFINITIONS = {
+        major: { label: 'Major', intervals: [0,2,4,5,7,9,11,12] },
+        minor: { label: 'Minor', intervals: [0,2,3,5,7,8,10,12] },
+        pentatonicMajor: { label: 'Pentatonic', intervals: [0,2,4,7,9,12] },
+        pentatonicMinor: { label: 'Pent Minor', intervals: [0,3,5,7,10,12] }
+    };
+    let currentScaleName = sequencerState.scale;
+    let currentScaleNotes = [];
+    let tempoInput, playButton, stopButton, scaleSelect;
+    let sequencerGrid;
+    let stepIndicatorRow;
+    const noteCellElements = new Map();
+    let stepIndicators = [];
+    let stepButtons = [];
+    let stepWrappers = [];
+    let isDraggingStepButton = false;
+    let dragStepButtonMode = null;
     let sequencerAnimationId = null;
     let sequencerLastFrame = 0;
     let sequencerAccumulated = 0;
@@ -1041,241 +1105,176 @@
     function formatKnobValue(value, knobId) { if (typeof value !== 'number' || !isFinite(value)) { return '---'; } if (knobId && knobId.includes('cutoff')) { return value >= 1000 ? (value / 1000).toFixed(1) + 'k' : value.toFixed(0); } else if (knobId && (knobId.includes('attack') || knobId.includes('decay') || knobId.includes('release') || knobId.includes('time'))) { return value < 1 ? (value * 1000).toFixed(0) + 'ms' : value.toFixed(2) + 's'; } else if (knobId && (knobId.includes('tune') || knobId.includes('detune') || knobId.includes('lfo-level'))) { return value.toFixed(1); } else if (knobId && knobId.includes('res')) { return value.toFixed(1); } else { return value.toFixed(2); } }
     function updateKnobValueDisplay(knob, value) { if (knob && !knob.dataset.steps) { const displayId = knob.id + '-value'; const displayElement = document.getElementById(displayId); if (displayElement) { displayElement.textContent = formatKnobValue(value, knob.id); } } }
     function midiToLabel(noteNumber) { const names = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']; const name = names[noteNumber % 12] || 'N'; const octave = Math.floor(noteNumber / 12) - 1; return `${name}${octave}`; }
+    function getScaleNotes(scaleName) { const definition = SCALE_DEFINITIONS[scaleName] || SCALE_DEFINITIONS.major; const base = sequencerState.baseNote || 60; const intervals = definition.intervals; return intervals.map(interval => base + interval).filter((value, index, arr) => arr.indexOf(value) === index).sort((a, b) => a - b); }
+    function findClosestNote(target, noteList) { if (!noteList.length) return target; let closest = noteList[0]; let minDiff = Math.abs(target - closest); for (let i = 1; i < noteList.length; i++) { const note = noteList[i]; const diff = Math.abs(target - note); if (diff < minDiff || (diff === minDiff && note < closest)) { closest = note; minDiff = diff; } } return closest; }
+    function applyScale(scaleName, rebuildGrid = true) { const newNotes = getScaleNotes(scaleName); if (!newNotes.length) return; currentScaleName = scaleName; currentScaleNotes = newNotes; sequencerState.scale = scaleName; if (scaleSelect) scaleSelect.value = currentScaleName; sequencerState.steps.forEach(step => { if (!step.note) { step.note = newNotes[0]; } else { step.note = findClosestNote(step.note, newNotes); } }); if (rebuildGrid) { buildSequencerGrid(); } else { sequencerState.steps.forEach((_, idx) => updateStepVisual(idx)); } }
+    applyScale(currentScaleName, false);
 
     // ----- SEQUENCER HELPERS -----
     function setupSequencerUI() {
-        pianoRollGrid = document.getElementById('piano-roll-grid');
-        pianoRollLabels = document.getElementById('piano-roll-labels');
-        pianoRollPlayhead = document.getElementById('piano-roll-playhead');
-        pianoRollScroll = document.getElementById('piano-roll-scroll');
+        sequencerGrid = document.getElementById('sequencer-steps');
+        stepIndicatorRow = document.getElementById('sequencer-indicators');
         tempoInput = document.getElementById('tempo-input');
-        barCountSelect = document.getElementById('bar-count');
         playButton = document.getElementById('sequencer-play');
         stopButton = document.getElementById('sequencer-stop');
-        if (!pianoRollGrid || !pianoRollLabels) {
-            console.warn("Sequencer UI not found.");
-            return;
-        }
-        const styles = getComputedStyle(document.documentElement);
-        const widthVar = parseFloat(styles.getPropertyValue('--piano-roll-step-width'));
-        const heightVar = parseFloat(styles.getPropertyValue('--piano-roll-row-height'));
-        if (!isNaN(widthVar)) pianoRollStepWidth = widthVar;
-        if (!isNaN(heightVar)) pianoRollRowHeight = heightVar;
-        buildPianoRollLabels();
-        refreshPianoRollDimensions();
-        pianoRollGrid.addEventListener('mousedown', handleGridMouseDown);
-        document.addEventListener('mousemove', handleGridMouseMove);
-        document.addEventListener('mouseup', handleGridMouseUp);
+        scaleSelect = document.getElementById('sequencer-scale');
         if (tempoInput) {
             tempoInput.value = sequencerState.tempo;
             tempoInput.addEventListener('change', handleTempoChange);
         }
-        if (barCountSelect) {
-            barCountSelect.value = String(sequencerState.bars);
-            barCountSelect.addEventListener('change', handleBarChange);
+        if (scaleSelect) {
+            scaleSelect.value = currentScaleName;
+            scaleSelect.addEventListener('change', handleScaleChange);
+        }
+        if (sequencerGrid) {
+            buildSequencerGrid();
         }
         if (playButton) playButton.addEventListener('click', handleSequencerPlay);
         if (stopButton) stopButton.addEventListener('click', () => stopSequencer(true));
         syncSequencerButtons();
     }
 
-    function buildPianoRollLabels() {
-        if (!pianoRollLabels) return;
-        pianoRollLabels.innerHTML = '';
-        pianoRollNoteNumbers.forEach(noteNumber => {
-            const label = document.createElement('div');
-            label.className = 'piano-roll-row-label';
-            label.textContent = midiToLabel(noteNumber);
-            pianoRollLabels.appendChild(label);
+    function buildSequencerGrid() {
+        if (!sequencerGrid) return;
+        if (stepIndicatorRow) {
+            stepIndicatorRow.innerHTML = '';
+            stepIndicators = [];
+            for (let i = 0; i < sequencerState.steps.length; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = 'step-indicator';
+                stepIndicatorRow.appendChild(indicator);
+                stepIndicators.push(indicator);
+            }
+        }
+        sequencerGrid.innerHTML = '';
+        noteCellElements.clear();
+        isDraggingStepButton = false;
+        dragStepButtonMode = null;
+        stepButtons = [];
+        stepWrappers = [];
+        sequencerState.steps.forEach((step, index) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'sequencer-step';
+            wrapper.dataset.stepIndex = index;
+
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'step-button';
+            toggle.textContent = String(index + 1).padStart(2, '0');
+            toggle.addEventListener('mousedown', (event) => handleStepButtonMouseDown(event, index));
+            toggle.addEventListener('mouseenter', () => handleStepButtonMouseEnter(index));
+            toggle.addEventListener('dragstart', (event) => event.preventDefault());
+            wrapper.appendChild(toggle);
+            stepButtons[index] = toggle;
+            stepWrappers[index] = wrapper;
+
+            const noteColumn = document.createElement('div');
+            noteColumn.className = 'note-column';
+
+            const reversedNotes = currentScaleNotes
+                .slice()
+                .reverse();
+
+            reversedNotes.forEach((noteNumber) => {
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = 'note-cell';
+                cell.setAttribute('aria-label', midiToLabel(noteNumber));
+                cell.title = midiToLabel(noteNumber);
+                cell.addEventListener('click', () => setStepNote(index, noteNumber));
+                noteColumn.appendChild(cell);
+                noteCellElements.set(`${index}-${noteNumber}`, cell);
+            });
+
+            wrapper.appendChild(noteColumn);
+            sequencerGrid.appendChild(wrapper);
+            updateStepVisual(index);
+        });
+        updatePlayheadHighlight(sequencerState.isPlaying ? sequencerState.playheadStep : -1);
+    }
+
+    function setStepEnabled(stepIndex, enabled) {
+        const step = sequencerState.steps[stepIndex];
+        if (!step) return;
+        const desired = !!enabled;
+        if (step.enabled === desired) return;
+        step.enabled = desired;
+        updateStepVisual(stepIndex);
+    }
+
+    function toggleStep(stepIndex) {
+        const step = sequencerState.steps[stepIndex];
+        if (!step) return;
+        setStepEnabled(stepIndex, !step.enabled);
+    }
+
+    function handleStepButtonMouseDown(event, stepIndex) {
+        event.preventDefault();
+        const step = sequencerState.steps[stepIndex];
+        if (!step) return;
+        const newState = !step.enabled;
+        setStepEnabled(stepIndex, newState);
+        isDraggingStepButton = true;
+        dragStepButtonMode = newState ? 'activate' : 'deactivate';
+        document.addEventListener('mouseup', handleStepButtonMouseUp);
+    }
+
+    function handleStepButtonMouseEnter(stepIndex) {
+        if (!isDraggingStepButton || !dragStepButtonMode) return;
+        const shouldActivate = dragStepButtonMode === 'activate';
+        setStepEnabled(stepIndex, shouldActivate);
+    }
+
+    function handleStepButtonMouseUp() {
+        if (!isDraggingStepButton) return;
+        isDraggingStepButton = false;
+        dragStepButtonMode = null;
+        document.removeEventListener('mouseup', handleStepButtonMouseUp);
+    }
+
+    function setStepNote(stepIndex, noteValue) {
+        const step = sequencerState.steps[stepIndex];
+        if (!step) return;
+        step.note = noteValue;
+        updateStepVisual(stepIndex);
+    }
+
+    function updateStepVisual(stepIndex) {
+        const step = sequencerState.steps[stepIndex];
+        const toggle = stepButtons[stepIndex];
+        if (toggle) {
+            toggle.classList.toggle('active', !!(step && step.enabled));
+        }
+        const wrapper = stepWrappers[stepIndex];
+        if (wrapper) {
+            wrapper.classList.toggle('active', !!(step && step.enabled));
+        }
+        currentScaleNotes.forEach((noteValue) => {
+            const cell = noteCellElements.get(`${stepIndex}-${noteValue}`);
+            if (cell) {
+                cell.classList.toggle('active', step?.note === noteValue);
+            }
         });
     }
 
-    function refreshPianoRollDimensions() {
-        if (!pianoRollGrid) return;
-        const totalSteps = getTotalSteps();
-        pianoRollGrid.style.width = `${totalSteps * pianoRollStepWidth}px`;
-        pianoRollGrid.style.height = `${pianoRollNoteNumbers.length * pianoRollRowHeight}px`;
-        if (pianoRollLabels) pianoRollLabels.style.height = `${pianoRollNoteNumbers.length * pianoRollRowHeight}px`;
-        updateAllNotePositions();
-        updatePlayheadPosition(sequencerState.playheadStep);
-    }
-
-    function rebuildAllNoteElements() {
-        if (!pianoRollGrid) return;
-        pianoRollElements.forEach(el => el.remove());
-        pianoRollElements.clear();
-        sequencerState.notes.forEach(note => {
-            createNoteElement(note);
+    function updatePlayheadHighlight(stepIndex) {
+        stepButtons.forEach((btn, index) => {
+            if (!btn) return;
+            const isCurrent = sequencerState.isPlaying && index === stepIndex;
+            btn.classList.toggle('playing', isCurrent);
         });
-        selectNote(null);
-    }
-
-    function createNoteElement(note) {
-        if (!pianoRollGrid) return;
-        const el = document.createElement('div');
-        el.className = 'piano-note';
-        el.dataset.id = note.id;
-        el.innerHTML = '<div class=\"note-handle start\" data-handle=\"start\"></div><div class=\"note-label\"></div><div class=\"note-handle end\" data-handle=\"end\"></div>';
-        el.addEventListener('mousedown', handleNoteMouseDown);
-        pianoRollGrid.appendChild(el);
-        pianoRollElements.set(note.id, el);
-        updateNoteElementPosition(note);
-    }
-
-    function updateAllNotePositions() {
-        sequencerState.notes.forEach(note => updateNoteElementPosition(note));
-    }
-
-    function updateNoteElementPosition(note) {
-        const el = pianoRollElements.get(note.id);
-        if (!el) return;
-        const rowIndex = pianoRollNoteNumbers.indexOf(note.noteNumber);
-        if (rowIndex === -1) return;
-        el.style.left = `${note.startStep * pianoRollStepWidth}px`;
-        el.style.top = `${rowIndex * pianoRollRowHeight + 2}px`;
-        el.style.width = `${Math.max(1, note.endStep - note.startStep) * pianoRollStepWidth}px`;
-        const labelEl = el.querySelector('.note-label');
-        if (labelEl) labelEl.textContent = midiToLabel(note.noteNumber);
-    }
-
-    function getNoteById(id) {
-        return sequencerState.notes.find(note => note.id === id) || null;
-    }
-
-    function selectNote(noteId) {
-        pianoRollElements.forEach(el => el.classList.remove('selected'));
-        if (noteId && pianoRollElements.has(noteId)) {
-            pianoRollElements.get(noteId)?.classList.add('selected');
-            pianoRollSelectedNoteId = noteId;
-        } else {
-            pianoRollSelectedNoteId = null;
+        stepWrappers.forEach((wrapper, index) => {
+            if (!wrapper) return;
+            const isCurrent = sequencerState.isPlaying && index === stepIndex;
+            wrapper.classList.toggle('playing', isCurrent);
+        });
+        if (stepIndicators.length) {
+            stepIndicators.forEach((indicator, index) => {
+                if (!indicator) return;
+                const isCurrent = sequencerState.isPlaying && index === stepIndex;
+                indicator.classList.toggle('active', isCurrent);
+            });
         }
-    }
-
-    function deleteSelectedNote() {
-        if (!pianoRollSelectedNoteId) return;
-        const noteIndex = sequencerState.notes.findIndex(n => n.id === pianoRollSelectedNoteId);
-        if (noteIndex === -1) return;
-        const [removed] = sequencerState.notes.splice(noteIndex, 1);
-        const el = pianoRollElements.get(pianoRollSelectedNoteId);
-        if (el) {
-            el.remove();
-            pianoRollElements.delete(pianoRollSelectedNoteId);
-        }
-        if (activeSequencerNote && removed && activeSequencerNote.noteNumber === removed.noteNumber) {
-            noteOff(removed.noteNumber);
-            activeSequencerNote = null;
-        }
-        pianoRollSelectedNoteId = null;
-    }
-
-    function handleGridMouseDown(event) {
-        if (!pianoRollGrid || event.button !== 0) return;
-        if (event.target !== pianoRollGrid) return;
-        selectNote(null);
-        const noteNumber = getPointerNoteNumber(event.clientY);
-        if (noteNumber === null) return;
-        const startStep = clampStep(Math.floor(getPointerStepValue(event.clientX)));
-        pianoRollInteraction = {
-            mode: 'pending-create',
-            noteNumber,
-            startStep,
-            startClientX: event.clientX,
-            startClientY: event.clientY
-        };
-        event.preventDefault();
-    }
-
-    function handleGridMouseMove(event) {
-        if (!pianoRollInteraction) return;
-        if (pianoRollInteraction.mode === 'pending-create') {
-            const movedX = Math.abs(event.clientX - (pianoRollInteraction.startClientX || event.clientX));
-            const movedY = Math.abs(event.clientY - (pianoRollInteraction.startClientY || event.clientY));
-            const horizontalThreshold = 3;
-            const verticalThreshold = pianoRollRowHeight / 2;
-            if (movedX <= horizontalThreshold && movedY <= verticalThreshold) return;
-            const startStep = pianoRollInteraction.startStep;
-            const newNote = {
-                id: `note-${++pianoRollNoteIdCounter}`,
-                noteNumber: pianoRollInteraction.noteNumber,
-                startStep,
-                endStep: Math.min(getTotalSteps(), startStep + 1)
-            };
-            sequencerState.notes.push(newNote);
-            createNoteElement(newNote);
-            selectNote(newNote.id);
-            pianoRollInteraction = { mode: 'create', noteId: newNote.id };
-        }
-        const note = getNoteById(pianoRollInteraction.noteId);
-        if (!note) return;
-        const totalSteps = getTotalSteps();
-        const pointerStep = getPointerStepValue(event.clientX);
-        if (pianoRollInteraction.mode === 'create' || pianoRollInteraction.mode === 'resize-end') {
-            const rawEnd = Math.ceil(pointerStep);
-            const newEnd = Math.max(note.startStep + 1, rawEnd);
-            note.endStep = Math.min(totalSteps, newEnd);
-        } else if (pianoRollInteraction.mode === 'resize-start') {
-            const rawStart = Math.floor(pointerStep);
-            const clampedStart = Math.max(0, Math.min(rawStart, note.endStep - 1));
-            note.startStep = clampedStart;
-        } else if (pianoRollInteraction.mode === 'move') {
-            const length = pianoRollInteraction.length || Math.max(1, note.endStep - note.startStep);
-            let newStart = Math.floor(pointerStep - (pianoRollInteraction.offset || 0));
-            newStart = Math.max(0, Math.min(totalSteps - length, newStart));
-            note.startStep = newStart;
-            note.endStep = newStart + length;
-            const newNoteNumber = getPointerNoteNumber(event.clientY);
-            if (newNoteNumber !== null) note.noteNumber = newNoteNumber;
-        }
-        updateNoteElementPosition(note);
-        event.preventDefault();
-    }
-
-    function handleGridMouseUp() {
-        pianoRollInteraction = null;
-    }
-
-    function handleNoteMouseDown(event) {
-        if (event.button !== 0) return;
-        const noteId = event.currentTarget.dataset.id;
-        const note = getNoteById(noteId);
-        if (!note) return;
-        event.stopPropagation();
-        selectNote(noteId);
-        const handle = event.target.classList.contains('note-handle') ? event.target : event.target.closest('.note-handle');
-        if (handle) {
-            const mode = handle.dataset.handle === 'start' ? 'resize-start' : 'resize-end';
-            pianoRollInteraction = { mode, noteId };
-        } else {
-            const pointerStep = getPointerStepValue(event.clientX);
-            pianoRollInteraction = {
-                mode: 'move',
-                noteId,
-                offset: pointerStep - note.startStep,
-                length: Math.max(1, note.endStep - note.startStep)
-            };
-        }
-    }
-
-    function getPointerStepValue(clientX) {
-        if (!pianoRollGrid) return 0;
-        const rect = pianoRollGrid.getBoundingClientRect();
-        const raw = (clientX - rect.left) / pianoRollStepWidth;
-        return Math.max(0, Math.min(getTotalSteps(), raw));
-    }
-
-    function getPointerNoteNumber(clientY) {
-        if (!pianoRollGrid) return null;
-        const rect = pianoRollGrid.getBoundingClientRect();
-        const rawY = clientY - rect.top;
-        const rowIndex = Math.floor(rawY / pianoRollRowHeight);
-        if (rowIndex < 0 || rowIndex >= pianoRollNoteNumbers.length) return null;
-        return pianoRollNoteNumbers[rowIndex];
-    }
-
-    function clampStep(step) {
-        const totalSteps = Math.max(1, getTotalSteps());
-        return Math.max(0, Math.min(totalSteps - 1, step));
     }
 
     function handleTempoChange(event) {
@@ -1285,25 +1284,12 @@
         sequencerState.tempo = value;
         event.target.value = value;
     }
-
-    function handleBarChange(event) {
-        let value = parseInt(event.target.value, 10);
-        if (isNaN(value)) value = sequencerState.bars;
-        value = Math.max(1, Math.min(4, value));
-        sequencerState.bars = value;
-        event.target.value = value;
-        stopSequencer(true);
-        constrainNotesToGrid();
-        refreshPianoRollDimensions();
-        rebuildAllNoteElements();
-    }
-
-    function constrainNotesToGrid() {
-        const totalSteps = getTotalSteps();
-        sequencerState.notes = sequencerState.notes.filter(note => note.startStep < totalSteps);
-        sequencerState.notes.forEach(note => {
-            note.endStep = Math.min(totalSteps, Math.max(note.startStep + 1, note.endStep));
-        });
+    function handleScaleChange(event) {
+        const newScale = event.target.value || 'chromatic';
+        if (newScale === currentScaleName) return;
+        const wasPlayingStep = sequencerState.playheadStep;
+        applyScale(newScale, true);
+        updatePlayheadHighlight(wasPlayingStep);
     }
 
     async function handleSequencerPlay() {
@@ -1323,8 +1309,8 @@
             activeSequencerNote = null;
         }
         processSequencerStep(0);
-        updatePlayheadPosition(0);
         syncSequencerButtons();
+        updatePlayheadHighlight(0);
         sequencerAnimationId = requestAnimationFrame(runSequencerFrame);
     }
 
@@ -1340,8 +1326,8 @@
         }
         if (resetPlayhead) {
             sequencerState.playheadStep = 0;
-            updatePlayheadPosition(0);
         }
+        updatePlayheadHighlight(-1);
         syncSequencerButtons();
     }
 
@@ -1362,44 +1348,28 @@
             sequencerState.playheadStep = (sequencerState.playheadStep + 1) % totalSteps;
             processSequencerStep(sequencerState.playheadStep);
         }
-        const fraction = sequencerState.playheadStep + (sequencerAccumulated / stepDuration);
-        updatePlayheadPosition(fraction);
         sequencerAnimationId = requestAnimationFrame(runSequencerFrame);
     }
 
-    function processSequencerStep(step) {
-        const totalSteps = getTotalSteps() || 1;
+    function processSequencerStep(stepIndex) {
+        updatePlayheadHighlight(stepIndex);
         if (activeSequencerNote) {
-            const normalizedEnd = activeSequencerNote.endStep % totalSteps;
-            if (step === normalizedEnd) {
-                noteOff(activeSequencerNote.noteNumber);
-                activeSequencerNote = null;
+            noteOff(activeSequencerNote.noteNumber);
+            activeSequencerNote = null;
+        }
+        const step = sequencerState.steps[stepIndex];
+        if (step?.enabled) {
+            const midiNote = step.note ?? currentScaleNotes[0];
+            if (typeof midiNote === 'number') {
+                const freq = midiToFreq(midiNote);
+                noteOn(midiNote, freq);
+                activeSequencerNote = { noteNumber: midiNote };
             }
         }
-        const startingNotes = sequencerState.notes.filter(note => (note.startStep % totalSteps) === step);
-        if (startingNotes.length) {
-            startingNotes.sort((a, b) => b.noteNumber - a.noteNumber);
-            const nextNote = startingNotes[0];
-            if (activeSequencerNote && activeSequencerNote.noteNumber !== nextNote.noteNumber) {
-                noteOff(activeSequencerNote.noteNumber);
-                activeSequencerNote = null;
-            }
-            const freq = midiToFreq(nextNote.noteNumber);
-            noteOn(nextNote.noteNumber, freq);
-            activeSequencerNote = { noteNumber: nextNote.noteNumber, endStep: nextNote.endStep };
-        }
-    }
-
-    function updatePlayheadPosition(stepValue) {
-        if (!pianoRollPlayhead) return;
-        const totalSteps = getTotalSteps() || 1;
-        const normalized = ((stepValue % totalSteps) + totalSteps) % totalSteps;
-        const x = normalized * pianoRollStepWidth;
-        pianoRollPlayhead.style.left = `${x}px`;
     }
 
     function getTotalSteps() {
-        return sequencerState.bars * sequencerState.beatsPerBar * sequencerState.stepsPerBeat;
+        return sequencerState.steps.length;
     }
 
     function getStepDuration() {
@@ -1408,7 +1378,10 @@
     }
 
     function syncSequencerButtons() {
-        if (playButton) playButton.disabled = sequencerState.isPlaying;
+        if (playButton) {
+            playButton.disabled = sequencerState.isPlaying;
+            playButton.classList.toggle('playing', sequencerState.isPlaying);
+        }
         if (stopButton) stopButton.disabled = !sequencerState.isPlaying;
     }
 
@@ -1791,9 +1764,14 @@
     // (document keydown, keyup, window blur listeners - unchanged)
     document.addEventListener('keydown', async (e) => {
         const activeTag = document.activeElement?.tagName;
-        if ((e.key === 'Delete' || e.key === 'Backspace') && pianoRollSelectedNoteId && (!activeTag || (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT'))) {
+        const isFormElement = activeTag && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(activeTag);
+        if ((e.code === 'Space' || e.key === ' ') && !isFormElement) {
             e.preventDefault();
-            deleteSelectedNote();
+            if (sequencerState.isPlaying) {
+                stopSequencer(true);
+            } else {
+                await handleSequencerPlay();
+            }
             return;
         }
         if (document.activeElement && document.activeElement.classList.contains('knob')) {
