@@ -11,6 +11,7 @@
         :root {
             --space-base: 15px;
             --space-sm: 10px;
+            --space-xs: 4px;
             --space-lg: 20px;
             --grey-dark: #333333;
             --grey-medium: #666666;
@@ -18,6 +19,20 @@
             --button-bg: black;
             --button-hover-bg: var(--grey-dark);
             --button-active-bg: var(--grey-dark);
+            --module-bg: #151515;
+            --accent-color: #ffffff;
+            --accent-glow: rgba(255, 255, 255, 0.5);
+            --red-off: #440000;
+            --red-on: #ff0000;
+            --red-glow: rgba(255, 0, 0, 0.7);
+            --indicator-off: #444444;
+            --indicator-on: var(--accent-color);
+            --indicator-glow: rgba(255, 255, 255, 0.7);
+            --sequencer-button-size: 32px;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         html {
@@ -43,7 +58,7 @@
         }
 
         h1 {
-            font-size: 15px;
+            font-size: 1.5rem;
             font-weight: normal;;
             margin-top: 0;
             margin-bottom: 0;
@@ -51,15 +66,45 @@
             display: inline-block;
         }
 
+
+        .workspace {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
         .synth-panel {
             padding: 20px;
             display: grid;
-           
             grid-template-columns: repeat(4, auto);
             gap: 20px 20px;
             min-width: 800px;
             width: max-content;
             z-index: 1;
+        }
+
+        .sequencer-column {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .sequencer-module.module {
+            flex-direction: row;
+            width: 900px;
+            min-height: 520px;
+            align-items: stretch;
+            padding: var(--space-lg);
+            gap: var(--space-lg);
+            background-color: var(--module-bg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+
+        .sequencer-module .module-title {
+            text-align: left;
         }
 
         .module {
@@ -116,6 +161,231 @@
              margin-bottom: 2px;
         }
 
+        .sequencer-controls {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            width: 100%;
+        }
+
+        .sequencer-control {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            color: var(--grey-light);
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            width: 100%;
+        }
+
+        .tempo-input {
+            font-family: "Space Mono", sans-serif;
+            background-color: black;
+            color: var(--grey-medium);
+            border: 0;
+            border-radius: 3px;
+            padding: 5px 8px;
+            width: 100%;
+            text-align: left;
+            letter-spacing: 0.08em;
+        }
+        .tempo-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+        .tempo-input::-webkit-outer-spin-button,
+        .tempo-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .scale-select {
+            font-family: "Space Mono", sans-serif;
+            background-color: black;
+            color: var(--grey-medium);
+            border: 0;
+            border-radius: 3px;
+            padding: 5px 8px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .scale-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+
+        .sequencer-header {
+            width: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+        }
+
+        .sequencer-header > .module-title {
+            padding: 0;
+            margin-bottom: var(--space-lg)
+        }
+
+        .sequencer-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .seq-button {
+            font-family: "Space Mono", sans-serif;
+            width: 100%;
+            height: 32px;
+            border-radius: 4px;
+            border: 0;
+            background-color: var(--button-bg);
+            color: var(--grey-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.1em;
+        }
+
+        .seq-button:hover {
+            background-color: var(--button-hover-bg);
+        }
+
+        .seq-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .seq-button.playing {
+            background-color: var(--accent-color);
+            color: black;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .sequencer-grid-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 10px 0;
+        }
+
+        .step-indicator-row {
+            display: grid;
+            grid-template-columns: repeat(16, auto);
+            gap: var(--space-xs);
+            margin: 0 auto;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: var(--sequencer-button-size);
+        }
+
+        .step-indicator::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 12px;
+            background-color: var(--red-off);
+            box-shadow: inset 0 0 3px rgba(0,0,0,0.6);
+        }
+
+        .step-indicator.active::before {
+            background-color: var(--red-on);
+            box-shadow: 0 0 8px var(--red-glow), inset 0 0 3px rgba(255, 200, 200, 0.5);
+        }
+
+        .step-indicator:nth-child(4n) {
+            margin-right: 10px;
+        }
+
+        .sequencer-grid {
+            display: grid;
+            grid-template-columns: repeat(16, auto);
+            gap: var(--space-xs);
+        }
+
+        .sequencer-step {
+            width: var(--sequencer-button-size);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.1s ease-out;
+        }
+
+        .sequencer-step:nth-child(4n) {
+            margin-right: 10px;
+        }
+
+        .step-button {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background-color: var(--grey-dark);
+            border: 1px solid var(--grey-medium);
+            border-radius: 4px;
+            color: var(--grey-light);
+            font-family: "Space Mono", sans-serif;
+            font-size: 10px;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+        }
+
+        .step-button:hover {
+            background-color: var(--grey-medium);
+        }
+
+        .step-button.active {
+            background-color: var(--accent-color);
+            color: black;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        .step-button.playing {
+            box-shadow: 0 0 10px var(--indicator-glow);
+            border-color: var(--indicator-on);
+        }
+
+        .note-column {
+            display: grid;
+            grid-template-rows: repeat(12, 1fr);
+            width: 100%;
+            border: 1px solid #1b1b1b;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.4);
+            height: 300px
+        }
+
+        .note-cell {
+            border: 0;
+            background: #0c0c0c;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #1b1b1b;
+            font-size: 0;
+        }
+
+        .note-cell:last-child {
+            border-bottom: 0;
+        }
+
+        .note-cell:hover {
+            background: #1c1c1c;
+        }
+
+        .note-cell.active {
+            background: rgba(255,255,255,0.15);
+        }
+
         .octave-label {
             height: auto;
         }
@@ -127,16 +397,18 @@
 
         .info-modal-button {
             font-family: "Space Mono", sans-serif;
-            font-size: 11px;
+            font-size: 1.5rem;
             letter-spacing: .08em;
-            background-color: transparent;
+            background-color: rgba(0, 0, 0, 0.15);
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
             color: rgba(255,255,255,.5);
             border: 0;
-            border-radius: 3px;
-            padding: 5px 10px;
+            border-radius: 5px;
+            padding: 10px 10px;
             cursor: pointer;
             outline: none;
             text-transform: uppercase;
+            width: 100%;
          }
          .info-modal-button:hover {
             background-color: var(--button-hover-bg);
@@ -332,9 +604,9 @@
 
         #header {
             display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            border-radius: 5px;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            width: 100%
         }
 
         
@@ -406,11 +678,8 @@
 </head>
 <body>
 
+<div class="workspace">
 <div class="synth-panel" id="synth-panel">
-    <div id="header">
-        <h1>ANTLER MS1</h1>
-        <button id="info-button" class="info-modal-button" type="button">Controls</button>
-    </div>
     <!-- LFO -->
     <div class="module" id="lfo-module">
         <div class="module-title">LFO</div>
@@ -653,7 +922,45 @@
                 <span class="knob-value-display" id="volume-value"></span>
             </div>
         </div>
+            <div id="header">
+                <button id="info-button" class="info-modal-button" type="button">
+                    <h1>ANTLER MS1</h1>
+                </button>
+            </div>
     </div>
+</div>
+<div class="sequencer-column">
+    <div class="module sequencer-module" id="sequencer-module">
+        <div class="sequencer-header">
+            <div class="module-title">SEQUENCER</div>
+            <div class="sequencer-controls">
+                <div class="sequencer-control">
+                    <label class="sr-only" id="tempo-input">Tempo</label>
+                    <input type="number" id="tempo-input" class="tempo-input" value="120" min="40" max="220" />
+                </div>
+                <div class="sequencer-control">
+                    <label class="sr-only" id="sequencer-scale">Scale</label>
+                    <select id="sequencer-scale" class="scale-select">
+                        <option value="major">Major</option>
+                        <option value="minor">Minor</option>
+                        <option value="pentatonicMajor">Pentatonic</option>
+                        <option value="pentatonicMinor">Pent Minor</option>
+                    </select>
+                </div>
+                <div class="sequencer-control">
+                    <label>&nbsp;</label>
+                    <div class="sequencer-buttons">
+                        <button id="sequencer-play" class="seq-button" type="button">PLAY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sequencer-grid-container">
+            <div class="step-indicator-row" id="sequencer-indicators"></div>
+            <div class="sequencer-grid" id="sequencer-steps"></div>
+        </div>
+    </div>
+</div>
 </div>
 <!-- MODAL HTML STRUCTURE -->
 <div id="info-modal-scrim" class="modal-scrim">
@@ -766,6 +1073,38 @@
         'KeyP': 75, 'Semicolon': 76
     };
 
+    // ----- SEQUENCER STATE -----
+    const sequencerState = {
+        tempo: 120,
+        stepsPerBeat: 4,
+        steps: Array.from({ length: 16 }, () => ({ enabled: false, note: 67 })), // default G4
+        isPlaying: false,
+        playheadStep: 0,
+        scale: 'major',
+        baseNote: 60
+    };
+    const SCALE_DEFINITIONS = {
+        major: { label: 'Major', intervals: [0,2,4,5,7,9,11,12] },
+        minor: { label: 'Minor', intervals: [0,2,3,5,7,8,10,12] },
+        pentatonicMajor: { label: 'Pentatonic', intervals: [0,2,4,7,9,12] },
+        pentatonicMinor: { label: 'Pent Minor', intervals: [0,3,5,7,10,12] }
+    };
+    let currentScaleName = sequencerState.scale;
+    let currentScaleNotes = [];
+    let tempoInput, playButton, scaleSelect;
+    let sequencerGrid;
+    let stepIndicatorRow;
+    const noteCellElements = new Map();
+    let stepIndicators = [];
+    let stepButtons = [];
+    let stepWrappers = [];
+    let isDraggingStepButton = false;
+    let dragStepButtonMode = null;
+    let sequencerAnimationId = null;
+    let sequencerLastFrame = 0;
+    let sequencerAccumulated = 0;
+    let activeSequencerNote = null;
+
 
     // ----- UTILITY FUNCTIONS -----
     // (midiToFreq, calculateVcoFrequency, makeDistortionCurve, formatKnobValue, updateKnobValueDisplay - unchanged)
@@ -787,6 +1126,291 @@
     }
     function formatKnobValue(value, knobId) { if (typeof value !== 'number' || !isFinite(value)) { return '---'; } if (knobId && knobId.includes('cutoff')) { return value >= 1000 ? (value / 1000).toFixed(1) + 'k' : value.toFixed(0); } else if (knobId && (knobId.includes('attack') || knobId.includes('decay') || knobId.includes('release') || knobId.includes('time'))) { return value < 1 ? (value * 1000).toFixed(0) + 'ms' : value.toFixed(2) + 's'; } else if (knobId && (knobId.includes('tune') || knobId.includes('detune') || knobId.includes('lfo-level'))) { return value.toFixed(1); } else if (knobId && knobId.includes('res')) { return value.toFixed(1); } else { return value.toFixed(2); } }
     function updateKnobValueDisplay(knob, value) { if (knob && !knob.dataset.steps) { const displayId = knob.id + '-value'; const displayElement = document.getElementById(displayId); if (displayElement) { displayElement.textContent = formatKnobValue(value, knob.id); } } }
+    function midiToLabel(noteNumber) { const names = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']; const name = names[noteNumber % 12] || 'N'; const octave = Math.floor(noteNumber / 12) - 1; return `${name}${octave}`; }
+    function getScaleNotes(scaleName) { const definition = SCALE_DEFINITIONS[scaleName] || SCALE_DEFINITIONS.major; const base = sequencerState.baseNote || 60; const intervals = definition.intervals; return intervals.map(interval => base + interval).filter((value, index, arr) => arr.indexOf(value) === index).sort((a, b) => a - b); }
+    function findClosestNote(target, noteList) { if (!noteList.length) return target; let closest = noteList[0]; let minDiff = Math.abs(target - closest); for (let i = 1; i < noteList.length; i++) { const note = noteList[i]; const diff = Math.abs(target - note); if (diff < minDiff || (diff === minDiff && note < closest)) { closest = note; minDiff = diff; } } return closest; }
+    function applyScale(scaleName, rebuildGrid = true) { const newNotes = getScaleNotes(scaleName); if (!newNotes.length) return; currentScaleName = scaleName; currentScaleNotes = newNotes; sequencerState.scale = scaleName; if (scaleSelect) scaleSelect.value = currentScaleName; sequencerState.steps.forEach(step => { if (!step.note) { step.note = newNotes[0]; } else { step.note = findClosestNote(step.note, newNotes); } }); if (rebuildGrid) { buildSequencerGrid(); } else { sequencerState.steps.forEach((_, idx) => updateStepVisual(idx)); } }
+    applyScale(currentScaleName, false);
+
+    // ----- SEQUENCER HELPERS -----
+    function setupSequencerUI() {
+        sequencerGrid = document.getElementById('sequencer-steps');
+        stepIndicatorRow = document.getElementById('sequencer-indicators');
+        tempoInput = document.getElementById('tempo-input');
+        playButton = document.getElementById('sequencer-play');
+        scaleSelect = document.getElementById('sequencer-scale');
+        if (tempoInput) {
+            tempoInput.value = sequencerState.tempo;
+            tempoInput.addEventListener('change', handleTempoChange);
+        }
+        if (scaleSelect) {
+            scaleSelect.value = currentScaleName;
+            scaleSelect.addEventListener('change', handleScaleChange);
+        }
+        if (sequencerGrid) {
+            buildSequencerGrid();
+        }
+        if (playButton) {
+            playButton.addEventListener('click', async () => {
+                if (sequencerState.isPlaying) {
+                    stopSequencer(true);
+                } else {
+                    await handleSequencerPlay();
+                }
+            });
+        }
+        syncSequencerButtons();
+    }
+
+    function buildSequencerGrid() {
+        if (!sequencerGrid) return;
+        if (stepIndicatorRow) {
+            stepIndicatorRow.innerHTML = '';
+            stepIndicators = [];
+            for (let i = 0; i < sequencerState.steps.length; i++) {
+                const indicator = document.createElement('div');
+                indicator.className = 'step-indicator';
+                stepIndicatorRow.appendChild(indicator);
+                stepIndicators.push(indicator);
+            }
+        }
+        sequencerGrid.innerHTML = '';
+        noteCellElements.clear();
+        isDraggingStepButton = false;
+        dragStepButtonMode = null;
+        stepButtons = [];
+        stepWrappers = [];
+        sequencerState.steps.forEach((step, index) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'sequencer-step';
+            wrapper.dataset.stepIndex = index;
+
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'step-button';
+            toggle.addEventListener('mousedown', (event) => handleStepButtonMouseDown(event, index));
+            toggle.addEventListener('mouseenter', () => handleStepButtonMouseEnter(index));
+            toggle.addEventListener('dragstart', (event) => event.preventDefault());
+            wrapper.appendChild(toggle);
+            stepButtons[index] = toggle;
+            stepWrappers[index] = wrapper;
+
+            const noteColumn = document.createElement('div');
+            noteColumn.className = 'note-column';
+
+            const reversedNotes = currentScaleNotes
+                .slice()
+                .reverse();
+
+            reversedNotes.forEach((noteNumber) => {
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = 'note-cell';
+                cell.setAttribute('aria-label', midiToLabel(noteNumber));
+                cell.title = midiToLabel(noteNumber);
+                cell.addEventListener('click', () => setStepNote(index, noteNumber));
+                noteColumn.appendChild(cell);
+                noteCellElements.set(`${index}-${noteNumber}`, cell);
+            });
+
+            wrapper.appendChild(noteColumn);
+            sequencerGrid.appendChild(wrapper);
+            updateStepVisual(index);
+        });
+        updatePlayheadHighlight(sequencerState.isPlaying ? sequencerState.playheadStep : -1);
+    }
+
+    function setStepEnabled(stepIndex, enabled) {
+        const step = sequencerState.steps[stepIndex];
+        if (!step) return;
+        const desired = !!enabled;
+        if (step.enabled === desired) return;
+        step.enabled = desired;
+        updateStepVisual(stepIndex);
+    }
+
+    function toggleStep(stepIndex) {
+        const step = sequencerState.steps[stepIndex];
+        if (!step) return;
+        setStepEnabled(stepIndex, !step.enabled);
+    }
+
+    function handleStepButtonMouseDown(event, stepIndex) {
+        event.preventDefault();
+        const step = sequencerState.steps[stepIndex];
+        if (!step) return;
+        const newState = !step.enabled;
+        setStepEnabled(stepIndex, newState);
+        isDraggingStepButton = true;
+        dragStepButtonMode = newState ? 'activate' : 'deactivate';
+        document.addEventListener('mouseup', handleStepButtonMouseUp);
+    }
+
+    function handleStepButtonMouseEnter(stepIndex) {
+        if (!isDraggingStepButton || !dragStepButtonMode) return;
+        const shouldActivate = dragStepButtonMode === 'activate';
+        setStepEnabled(stepIndex, shouldActivate);
+    }
+
+    function handleStepButtonMouseUp() {
+        if (!isDraggingStepButton) return;
+        isDraggingStepButton = false;
+        dragStepButtonMode = null;
+        document.removeEventListener('mouseup', handleStepButtonMouseUp);
+    }
+
+    function setStepNote(stepIndex, noteValue) {
+        const step = sequencerState.steps[stepIndex];
+        if (!step) return;
+        step.note = noteValue;
+        updateStepVisual(stepIndex);
+    }
+
+    function updateStepVisual(stepIndex) {
+        const step = sequencerState.steps[stepIndex];
+        const toggle = stepButtons[stepIndex];
+        if (toggle) {
+            toggle.classList.toggle('active', !!(step && step.enabled));
+        }
+        const wrapper = stepWrappers[stepIndex];
+        if (wrapper) {
+            wrapper.classList.toggle('active', !!(step && step.enabled));
+        }
+        currentScaleNotes.forEach((noteValue) => {
+            const cell = noteCellElements.get(`${stepIndex}-${noteValue}`);
+            if (cell) {
+                cell.classList.toggle('active', step?.note === noteValue);
+            }
+        });
+    }
+
+    function updatePlayheadHighlight(stepIndex) {
+        stepButtons.forEach((btn, index) => {
+            if (!btn) return;
+            const isCurrent = sequencerState.isPlaying && index === stepIndex;
+            btn.classList.toggle('playing', isCurrent);
+        });
+        stepWrappers.forEach((wrapper, index) => {
+            if (!wrapper) return;
+            const isCurrent = sequencerState.isPlaying && index === stepIndex;
+            wrapper.classList.toggle('playing', isCurrent);
+        });
+        if (stepIndicators.length) {
+            stepIndicators.forEach((indicator, index) => {
+                if (!indicator) return;
+                const isCurrent = sequencerState.isPlaying && index === stepIndex;
+                indicator.classList.toggle('active', isCurrent);
+            });
+        }
+    }
+
+    function handleTempoChange(event) {
+        let value = parseInt(event.target.value, 10);
+        if (isNaN(value)) value = sequencerState.tempo;
+        value = Math.max(40, Math.min(220, value));
+        sequencerState.tempo = value;
+        event.target.value = value;
+    }
+    function handleScaleChange(event) {
+        const newScale = event.target.value || 'chromatic';
+        if (newScale === currentScaleName) return;
+        const wasPlayingStep = sequencerState.playheadStep;
+        applyScale(newScale, true);
+        updatePlayheadHighlight(wasPlayingStep);
+    }
+
+    async function handleSequencerPlay() {
+        if (sequencerState.isPlaying) return;
+        if (!isAudioInitialized) {
+            await initAudio();
+        }
+        if (!isAudioInitialized) return;
+        const canPlay = await ensureAudioContextResumed();
+        if (!canPlay) return;
+        sequencerState.isPlaying = true;
+        sequencerState.playheadStep = 0;
+        sequencerLastFrame = performance.now();
+        sequencerAccumulated = 0;
+        if (activeSequencerNote) {
+            noteOff(activeSequencerNote.noteNumber);
+            activeSequencerNote = null;
+        }
+        processSequencerStep(0);
+        syncSequencerButtons();
+        updatePlayheadHighlight(0);
+        sequencerAnimationId = requestAnimationFrame(runSequencerFrame);
+    }
+
+    function stopSequencer(resetPlayhead = false) {
+        if (sequencerAnimationId) {
+            cancelAnimationFrame(sequencerAnimationId);
+            sequencerAnimationId = null;
+        }
+        sequencerState.isPlaying = false;
+        if (activeSequencerNote) {
+            noteOff(activeSequencerNote.noteNumber);
+            activeSequencerNote = null;
+        }
+        if (resetPlayhead) {
+            sequencerState.playheadStep = 0;
+        }
+        updatePlayheadHighlight(-1);
+        syncSequencerButtons();
+    }
+
+    function runSequencerFrame(timestamp) {
+        if (!sequencerState.isPlaying) return;
+        if (!sequencerLastFrame) sequencerLastFrame = timestamp;
+        const delta = (timestamp - sequencerLastFrame) / 1000;
+        sequencerLastFrame = timestamp;
+        sequencerAccumulated += delta;
+        const stepDuration = getStepDuration();
+        const totalSteps = getTotalSteps();
+        if (stepDuration <= 0 || totalSteps <= 0) {
+            sequencerAnimationId = requestAnimationFrame(runSequencerFrame);
+            return;
+        }
+        while (sequencerAccumulated >= stepDuration) {
+            sequencerAccumulated -= stepDuration;
+            sequencerState.playheadStep = (sequencerState.playheadStep + 1) % totalSteps;
+            processSequencerStep(sequencerState.playheadStep);
+        }
+        sequencerAnimationId = requestAnimationFrame(runSequencerFrame);
+    }
+
+    function processSequencerStep(stepIndex) {
+        updatePlayheadHighlight(stepIndex);
+        if (activeSequencerNote) {
+            noteOff(activeSequencerNote.noteNumber);
+            activeSequencerNote = null;
+        }
+        const step = sequencerState.steps[stepIndex];
+        if (step?.enabled) {
+            const midiNote = step.note ?? currentScaleNotes[0];
+            if (typeof midiNote === 'number') {
+                const freq = midiToFreq(midiNote);
+                noteOn(midiNote, freq);
+                activeSequencerNote = { noteNumber: midiNote };
+            }
+        }
+    }
+
+    function getTotalSteps() {
+        return sequencerState.steps.length;
+    }
+
+    function getStepDuration() {
+        const beatsPerSecond = sequencerState.tempo > 0 ? sequencerState.tempo / 60 : 2;
+        return 1 / (beatsPerSecond * sequencerState.stepsPerBeat);
+    }
+
+    function syncSequencerButtons() {
+        if (playButton) {
+            playButton.disabled = false;
+            playButton.classList.toggle('playing', sequencerState.isPlaying);
+            playButton.textContent = sequencerState.isPlaying ? 'STOP' : 'PLAY';
+        }
+    }
 
 
     // ----- AUDIO CONTEXT & INITIALIZATION -----
@@ -1165,7 +1789,88 @@
     function stopArrowRepeat(){clearInterval(intervalId);intervalId=null;}
 
     // (document keydown, keyup, window blur listeners - unchanged)
-    document.addEventListener('keydown', async (e) => { if (document.activeElement && document.activeElement.classList.contains('knob')) { const focusedKnob = document.activeElement; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const direction = e.key === 'ArrowLeft' ? 'left' : 'right'; const newShiftState = e.shiftKey; if (arrowKeyDown !== direction || shiftKeyDown !== newShiftState || !intervalId) { arrowKeyDown = direction; shiftKeyDown = newShiftState; startArrowRepeat(focusedKnob, direction, shiftKeyDown); } return; } if (e.key >= '0' && e.key <= '9') { e.preventDefault(); const keyNumber = parseInt(e.key, 10); const min = parseFloat(focusedKnob.dataset.min); const max = parseFloat(focusedKnob.dataset.max); const steps = focusedKnob.dataset.steps ? focusedKnob.dataset.steps.split(',') : null; const isLog = focusedKnob.dataset.curve === 'log' && min > 0; let targetValue; if (steps) { const numSteps = steps.length; if (numSteps === 0) return; let targetIndex = (keyNumber === 0) ? numSteps - 1 : keyNumber - 1; targetIndex = Math.max(0, Math.min(numSteps - 1, targetIndex)); targetValue = targetIndex; } else { let currentActualValueStr = focusedKnob.dataset.actualValue || focusedKnob.dataset.value || '0'; const currentActualValue = parseFloat(currentActualValueStr); const epsilon = 1e-7; let targetPercentage = (keyNumber === 0) ? (Math.abs(currentActualValue - min) < epsilon ? 1.0 : 0.0) : keyNumber / 10.0; if (isLog) { if (min > 0 && max > min) { const clampedPercentage = Math.max(1e-9, targetPercentage); targetValue = min * Math.pow(max / min, clampedPercentage); } else { targetValue = (targetPercentage > 0.5) ? max : min; } } else { const range = max - min; targetValue = min + targetPercentage * range; } targetValue = Math.max(min, Math.min(max, targetValue)); } updateParameter(focusedKnob, targetValue); return; } } if (e.key === 'Shift') shiftKeyDown = true; if (e.key >= '0' && e.key <= '9') return; if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; const note = keyToNoteMap[e.code]; if (note && !pressedKeys[e.code]) { e.preventDefault(); let canPlay = isAudioResumed; if (!canPlay && isAudioInitialized) { canPlay = await ensureAudioContextResumed(); } if (canPlay) { pressedKeys[e.code] = true; const freq = midiToFreq(note); noteOn(note, freq); } else if (isAudioInitialized) { console.warn("Audio Context not running."); } else { console.error("Audio not initialized."); } } });
+    document.addEventListener('keydown', async (e) => {
+        const activeTag = document.activeElement?.tagName;
+        const isFormElement = activeTag && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(activeTag);
+        if ((e.code === 'Space' || e.key === ' ') && !isFormElement) {
+            e.preventDefault();
+            if (sequencerState.isPlaying) {
+                stopSequencer(true);
+            } else {
+                await handleSequencerPlay();
+            }
+            return;
+        }
+        if (document.activeElement && document.activeElement.classList.contains('knob')) {
+            const focusedKnob = document.activeElement;
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                const direction = e.key === 'ArrowLeft' ? 'left' : 'right';
+                const newShiftState = e.shiftKey;
+                if (arrowKeyDown !== direction || shiftKeyDown !== newShiftState || !intervalId) {
+                    arrowKeyDown = direction;
+                    shiftKeyDown = newShiftState;
+                    startArrowRepeat(focusedKnob, direction, shiftKeyDown);
+                }
+                return;
+            }
+            if (e.key >= '0' && e.key <= '9') {
+                e.preventDefault();
+                const keyNumber = parseInt(e.key, 10);
+                const min = parseFloat(focusedKnob.dataset.min);
+                const max = parseFloat(focusedKnob.dataset.max);
+                const steps = focusedKnob.dataset.steps ? focusedKnob.dataset.steps.split(',') : null;
+                const isLog = focusedKnob.dataset.curve === 'log' && min > 0;
+                let targetValue;
+                if (steps) {
+                    const numSteps = steps.length;
+                    if (numSteps === 0) return;
+                    let targetIndex = (keyNumber === 0) ? numSteps - 1 : keyNumber - 1;
+                    targetIndex = Math.max(0, Math.min(numSteps - 1, targetIndex));
+                    targetValue = targetIndex;
+                } else {
+                    let currentActualValueStr = focusedKnob.dataset.actualValue || focusedKnob.dataset.value || '0';
+                    const currentActualValue = parseFloat(currentActualValueStr);
+                    const epsilon = 1e-7;
+                    let targetPercentage = (keyNumber === 0) ? (Math.abs(currentActualValue - min) < epsilon ? 1.0 : 0.0) : keyNumber / 10.0;
+                    if (isLog) {
+                        if (min > 0 && max > min) {
+                            const clampedPercentage = Math.max(1e-9, targetPercentage);
+                            targetValue = min * Math.pow(max / min, clampedPercentage);
+                        } else {
+                            targetValue = (targetPercentage > 0.5) ? max : min;
+                        }
+                    } else {
+                        const range = max - min;
+                        targetValue = min + targetPercentage * range;
+                    }
+                    targetValue = Math.max(min, Math.min(max, targetValue));
+                }
+                updateParameter(focusedKnob, targetValue);
+                return;
+            }
+        }
+        if (e.key === 'Shift') shiftKeyDown = true;
+        if (e.key >= '0' && e.key <= '9') return;
+        if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+        const note = keyToNoteMap[e.code];
+        if (note && !pressedKeys[e.code]) {
+            e.preventDefault();
+            let canPlay = isAudioResumed;
+            if (!canPlay && isAudioInitialized) {
+                canPlay = await ensureAudioContextResumed();
+            }
+            if (canPlay) {
+                pressedKeys[e.code] = true;
+                const freq = midiToFreq(note);
+                noteOn(note, freq);
+            } else if (isAudioInitialized) {
+                console.warn("Audio Context not running.");
+            } else {
+                console.error("Audio not initialized.");
+            }
+        }
+    });
     document.addEventListener('keyup', (e) => { if (document.activeElement && document.activeElement.classList.contains('knob')) { if ((e.key === 'ArrowLeft' && arrowKeyDown === 'left') || (e.key === 'ArrowRight' && arrowKeyDown === 'right')) { arrowKeyDown = null; stopArrowRepeat(); } } if (e.key === 'Shift') { shiftKeyDown = false; if (arrowKeyDown && intervalId && document.activeElement && document.activeElement.classList.contains('knob')) { startArrowRepeat(document.activeElement, arrowKeyDown, false); } } const note = keyToNoteMap[e.code]; if (note && pressedKeys[e.code]) { pressedKeys[e.code] = false; noteOff(note); } });
     window.addEventListener('blur', () => { if (currentNote !== null && audioContext && audioContext.state === 'running') { const now = audioContext.currentTime; if (now !== undefined && now > 0) { if (vcaEnvelopeGain) { vcaEnvelopeGain.gain.cancelScheduledValues(now); vcaEnvelopeGain.gain.setValueAtTime(0.0001, now); } if (filter) { filter.frequency.cancelScheduledValues(now); filter.frequency.setValueAtTime(params.filter.frequency.value, now); } } currentNote = null; currentFrequency = 0; } pressedKeys = {}; arrowKeyDown = null; stopArrowRepeat(); if (isDragging) stopDrag(); });
 
@@ -1182,6 +1887,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
         knobs = synthPanel.querySelectorAll('.knob');
         switches = synthPanel.querySelectorAll('.switch');
+        setupSequencerUI();
 
         // --- MODAL ELEMENTS & LOGIC --- // <<< ADDED SECTION START
         const infoButton = document.getElementById('info-button');
