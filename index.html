@@ -11,6 +11,7 @@
         :root {
             --space-base: 15px;
             --space-sm: 10px;
+            --space-xs: 4px;
             --space-lg: 20px;
             --grey-dark: #333333;
             --grey-medium: #666666;
@@ -27,6 +28,11 @@
             --indicator-off: #444444;
             --indicator-on: var(--accent-color);
             --indicator-glow: rgba(255, 255, 255, 0.7);
+            --sequencer-button-size: 32px;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         html {
@@ -52,7 +58,7 @@
         }
 
         h1 {
-            font-size: 15px;
+            font-size: 1.5rem;
             font-weight: normal;;
             margin-top: 0;
             margin-bottom: 0;
@@ -60,11 +66,11 @@
             display: inline-block;
         }
 
+
         .workspace {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 25px;
             padding: 20px;
             width: 100%;
             box-sizing: border-box;
@@ -84,13 +90,11 @@
             display: flex;
             flex-direction: column;
             flex: 1;
-            min-width: 420px;
-            width: 100%;
         }
 
-        .sequencer-module {
-            width: 100%;
-            min-width: 420px;
+        .sequencer-module.module {
+            flex-direction: row;
+            width: 900px;
             min-height: 520px;
             align-items: stretch;
             padding: var(--space-lg);
@@ -159,10 +163,8 @@
 
         .sequencer-controls {
             display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: var(--space-lg);
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: var(--space-sm);
             width: 100%;
         }
 
@@ -174,18 +176,18 @@
             font-size: 11px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
+            width: 100%;
         }
 
         .tempo-input {
             font-family: "Space Mono", sans-serif;
-            font-size: 14px;
             background-color: black;
-            color: var(--accent-color);
-            border: 1px solid var(--grey-medium);
+            color: var(--grey-medium);
+            border: 0;
             border-radius: 3px;
             padding: 5px 8px;
-            width: 70px;
-            text-align: center;
+            width: 100%;
+            text-align: left;
             letter-spacing: 0.08em;
         }
         .tempo-input:focus {
@@ -200,10 +202,9 @@
 
         .scale-select {
             font-family: "Space Mono", sans-serif;
-            font-size: 12px;
             background-color: black;
-            color: var(--accent-color);
-            border: 1px solid var(--grey-medium);
+            color: var(--grey-medium);
+            border: 0;
             border-radius: 3px;
             padding: 5px 8px;
             letter-spacing: 0.08em;
@@ -215,6 +216,18 @@
             box-shadow: 0 0 0 2px var(--accent-color);
         }
 
+        .sequencer-header {
+            width: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+        }
+
+        .sequencer-header > .module-title {
+            padding: 0;
+            margin-bottom: var(--space-lg)
+        }
+
         .sequencer-buttons {
             display: flex;
             gap: 10px;
@@ -222,11 +235,10 @@
 
         .seq-button {
             font-family: "Space Mono", sans-serif;
-            font-size: 14px;
-            width: 42px;
-            height: 42px;
+            width: 100%;
+            height: 32px;
             border-radius: 4px;
-            border: 1px solid var(--grey-dark);
+            border: 0;
             background-color: var(--button-bg);
             color: var(--grey-light);
             cursor: pointer;
@@ -256,16 +268,14 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: var(--space-xs);
             padding: 10px 0;
         }
 
         .step-indicator-row {
             display: grid;
-            grid-template-columns: repeat(16, minmax(0, 1fr));
-            gap: 6px;
-            width: 100%;
-            max-width: 800px;
+            grid-template-columns: repeat(16, auto);
+            gap: var(--space-xs);
             margin: 0 auto;
         }
 
@@ -273,6 +283,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            width: var(--sequencer-button-size);
         }
 
         .step-indicator::before {
@@ -289,20 +300,27 @@
             box-shadow: 0 0 8px var(--red-glow), inset 0 0 3px rgba(255, 200, 200, 0.5);
         }
 
+        .step-indicator:nth-child(4n) {
+            margin-right: 10px;
+        }
+
         .sequencer-grid {
             display: grid;
-            grid-template-columns: repeat(16, minmax(40px, 1fr));
-            gap: 10px;
-            width: 100%;
-            max-width: 800px;
+            grid-template-columns: repeat(16, auto);
+            gap: var(--space-xs);
         }
 
         .sequencer-step {
+            width: var(--sequencer-button-size);
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 8px;
             transition: transform 0.1s ease-out;
+        }
+
+        .sequencer-step:nth-child(4n) {
+            margin-right: 10px;
         }
 
         .step-button {
@@ -379,16 +397,18 @@
 
         .info-modal-button {
             font-family: "Space Mono", sans-serif;
-            font-size: 11px;
+            font-size: 1.5rem;
             letter-spacing: .08em;
-            background-color: transparent;
+            background-color: rgba(0, 0, 0, 0.15);
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
             color: rgba(255,255,255,.5);
             border: 0;
-            border-radius: 3px;
-            padding: 5px 10px;
+            border-radius: 5px;
+            padding: 10px 10px;
             cursor: pointer;
             outline: none;
             text-transform: uppercase;
+            width: 100%;
          }
          .info-modal-button:hover {
             background-color: var(--button-hover-bg);
@@ -584,9 +604,9 @@
 
         #header {
             display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            border-radius: 5px;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            width: 100%
         }
 
         
@@ -660,10 +680,6 @@
 
 <div class="workspace">
 <div class="synth-panel" id="synth-panel">
-    <div id="header">
-        <h1>ANTLER MS1</h1>
-        <button id="info-button" class="info-modal-button" type="button">Controls</button>
-    </div>
     <!-- LFO -->
     <div class="module" id="lfo-module">
         <div class="module-title">LFO</div>
@@ -906,30 +922,36 @@
                 <span class="knob-value-display" id="volume-value"></span>
             </div>
         </div>
+            <div id="header">
+                <button id="info-button" class="info-modal-button" type="button">
+                    <h1>ANTLER MS1</h1>
+                </button>
+            </div>
     </div>
 </div>
 <div class="sequencer-column">
     <div class="module sequencer-module" id="sequencer-module">
-        <div class="module-title">SEQUENCER</div>
-        <div class="sequencer-controls">
-            <div class="sequencer-control">
-                <label for="tempo-input">Tempo</label>
-                <input type="number" id="tempo-input" class="tempo-input" value="120" min="40" max="220" />
-            </div>
-            <div class="sequencer-control">
-                <label for="sequencer-scale">Scale</label>
-                <select id="sequencer-scale" class="scale-select">
-                    <option value="major">Major</option>
-                    <option value="minor">Minor</option>
-                    <option value="pentatonicMajor">Pentatonic</option>
-                    <option value="pentatonicMinor">Pent Minor</option>
-                </select>
-            </div>
-            <div class="sequencer-control">
-                <label>&nbsp;</label>
-                <div class="sequencer-buttons">
-                    <button id="sequencer-play" class="seq-button" type="button">▶︎</button>
-                    <button id="sequencer-stop" class="seq-button" type="button">⏹</button>
+        <div class="sequencer-header">
+            <div class="module-title">SEQUENCER</div>
+            <div class="sequencer-controls">
+                <div class="sequencer-control">
+                    <label class="sr-only" id="tempo-input">Tempo</label>
+                    <input type="number" id="tempo-input" class="tempo-input" value="120" min="40" max="220" />
+                </div>
+                <div class="sequencer-control">
+                    <label class="sr-only" id="sequencer-scale">Scale</label>
+                    <select id="sequencer-scale" class="scale-select">
+                        <option value="major">Major</option>
+                        <option value="minor">Minor</option>
+                        <option value="pentatonicMajor">Pentatonic</option>
+                        <option value="pentatonicMinor">Pent Minor</option>
+                    </select>
+                </div>
+                <div class="sequencer-control">
+                    <label>&nbsp;</label>
+                    <div class="sequencer-buttons">
+                        <button id="sequencer-play" class="seq-button" type="button">PLAY</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1069,7 +1091,7 @@
     };
     let currentScaleName = sequencerState.scale;
     let currentScaleNotes = [];
-    let tempoInput, playButton, stopButton, scaleSelect;
+    let tempoInput, playButton, scaleSelect;
     let sequencerGrid;
     let stepIndicatorRow;
     const noteCellElements = new Map();
@@ -1116,7 +1138,6 @@
         stepIndicatorRow = document.getElementById('sequencer-indicators');
         tempoInput = document.getElementById('tempo-input');
         playButton = document.getElementById('sequencer-play');
-        stopButton = document.getElementById('sequencer-stop');
         scaleSelect = document.getElementById('sequencer-scale');
         if (tempoInput) {
             tempoInput.value = sequencerState.tempo;
@@ -1129,8 +1150,15 @@
         if (sequencerGrid) {
             buildSequencerGrid();
         }
-        if (playButton) playButton.addEventListener('click', handleSequencerPlay);
-        if (stopButton) stopButton.addEventListener('click', () => stopSequencer(true));
+        if (playButton) {
+            playButton.addEventListener('click', async () => {
+                if (sequencerState.isPlaying) {
+                    stopSequencer(true);
+                } else {
+                    await handleSequencerPlay();
+                }
+            });
+        }
         syncSequencerButtons();
     }
 
@@ -1160,7 +1188,6 @@
             const toggle = document.createElement('button');
             toggle.type = 'button';
             toggle.className = 'step-button';
-            toggle.textContent = String(index + 1).padStart(2, '0');
             toggle.addEventListener('mousedown', (event) => handleStepButtonMouseDown(event, index));
             toggle.addEventListener('mouseenter', () => handleStepButtonMouseEnter(index));
             toggle.addEventListener('dragstart', (event) => event.preventDefault());
@@ -1379,10 +1406,10 @@
 
     function syncSequencerButtons() {
         if (playButton) {
-            playButton.disabled = sequencerState.isPlaying;
+            playButton.disabled = false;
             playButton.classList.toggle('playing', sequencerState.isPlaying);
+            playButton.textContent = sequencerState.isPlaying ? 'STOP' : 'PLAY';
         }
-        if (stopButton) stopButton.disabled = !sequencerState.isPlaying;
     }
 
 
